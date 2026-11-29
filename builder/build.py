@@ -2136,6 +2136,11 @@ def render_index(summaries):
     return _write("index.html", html)
 
 
+def render_privacy():
+    html = env.get_template("privacy.html.j2").render(site_url=SITE_URL)
+    return _write("privacy.html", html)
+
+
 def render_claim():
     html = env.get_template("claim.html.j2").render(
         site_url=SITE_URL, lead_routing_target="crm:octoru-listing-claims",
@@ -2347,7 +2352,7 @@ def render_metro_hubs(summaries):
 
 
 def render_sitemap(summaries, guide_urls=None):
-    urls = ["/", "/claim.html", "/advertise.html"]
+    urls = ["/", "/claim.html", "/advertise.html", "/privacy"]
     seen_hubs = set()
     seen_pages = set()
     for s in summaries:
@@ -2527,6 +2532,7 @@ def main():
     render_hubs(summaries, passed)
     render_index(summaries)
     render_claim()
+    render_privacy()
     render_advertise(summaries)
     # Cost guides are only for pages with REAL local providers — a "cost guide" for a city
     # with no providers (a fallback page) would be a thin near-duplicate, so skip those.
