@@ -29,6 +29,20 @@ canon=$(grep -c 'rel="canonical"' templates/treatment-page.html.j2 || true)
 metros=$(grep -c 'render_metros(summaries)$\|metro_urls = render_metros(summaries)' builder/build.py || true)
 [ "$metros" -ge "1" ] || note "render_metros() is no longer called from main() — metro /guide/ pages would 404 (cb2a815-class regression)"
 
+# --- shared privacy consent destination (Cloudflare serves privacy.html at /privacy) ---
+if ! python3 - <<'CHECK_PRIVACY'
+from pathlib import Path
+
+root = Path("generated")
+assert "<h1>Privacy Policy</h1>" in (root / "privacy.html").read_text()
+assert '<loc>https://octoru.com/privacy</loc>' in (root / "sitemap.xml").read_text()
+for source in ("claim.html", "advertise.html", "fl/sarasota/sarasota/botox/index.html"):
+    assert 'href="/privacy">privacy policy</a>' in (root / source).read_text(), source
+CHECK_PRIVACY
+then
+  note "shared form privacy route or consent link is missing"
+fi
+
 # --- state file sanity (compliance) ---
 state=$(python3 -c "import json;print(json.load(open('state/build_state.json')).get('state','paused'))")
 echo "build_state = $state"
