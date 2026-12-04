@@ -141,7 +141,7 @@
     <span class="label blue">Botox</span>
     <h1>Botox in Miami Springs, FL</h1>
     <p class="lead">Compare 2 verified Botox providers in Miami Springs. Each listing below shows the clinic&#39;s address, phone, treatments, and verified Google rating so you can compare before booking a consultation. Miami Springs is a quiet residential suburb adjacent to Miami International Airport, with a small selection of neighbourhood providers serving a primarily local clientele.</p>
-    <div class="updated label">Updated 2026-11-14 · ratings via Google</div>
+    <div class="updated label">Updated 2026-12-04 · ratings via Google</div>
   </section><section class="costblock">
     <div class="cost-observed">
       <span class="label">Local pricing</span>
@@ -168,7 +168,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Beauty By Design Med Spa</div>
+        <div class="name"><a href="/providers/beauty-by-design-med-spa/">Beauty By Design Med Spa</a></div>
         <div class="meta">Miami Springs</div>
         <div class="meta">1 S Royal Poinciana Blvd, Miami Springs, FL 33166</div>
         <div class="stats">
@@ -194,7 +194,7 @@
       <div>
         
         
-        <div class="name">CIMA Med Spa</div>
+        <div class="name"><a href="/providers/cima-med-spa/">CIMA Med Spa</a></div>
         <div class="meta">Miami Springs</div>
         <div class="meta">175 Westward Dr, Miami Springs, FL 33166</div>
         <div class="stats">
@@ -268,6 +268,7 @@
         <li><a href="/fl/miami-dade/hialeah/botox/">Botox in Hialeah</a></li>
         <li><a href="/fl/miami-dade/kendall/botox/">Botox in Kendall</a></li>
         <li><a href="/fl/miami-dade/key-biscayne/botox/">Botox in Key Biscayne</a></li>
+        <li><a href="/fl/miami-dade/miami/botox/">Botox in Miami</a></li>
         <li><a href="/fl/miami-dade/miami-lakes/botox/">Botox in Miami Lakes</a></li>
         <li><a href="/fl/miami-dade/midtown/botox/">Botox in Midtown</a></li>
         <li><a href="/fl/miami-dade/north-miami/botox/">Botox in North Miami</a></li>
@@ -292,28 +293,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Miami Springs provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="miami-springs/botox" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Botox</option></select>
+      <select id="lf-treatment" name="treatment"><option>Botox</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -321,9 +325,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

@@ -485,6 +485,10 @@
       "reason": "only 1 qualifying listing(s) (< 2)"
     },
     {
+      "page": "morpheus8@fl/miami-dade/miami",
+      "reason": "only 1 qualifying listing(s) (< 2)"
+    },
+    {
       "page": "coolsculpting@fl/palm-beach/boynton-beach",
       "reason": "only 1 qualifying listing(s) (< 2)"
     },
@@ -561,11 +565,11 @@
       "reason": "only 1 qualifying listing(s) (< 2)"
     },
     {
-      "page": "coolsculpting@fl/orange/winter-park",
+      "page": "hydrafacial@fl/hillsborough/tampa",
       "reason": "only 1 qualifying listing(s) (< 2)"
     },
     {
-      "page": "hydrafacial@fl/hillsborough/tampa",
+      "page": "coolsculpting@fl/orange/winter-park",
       "reason": "only 1 qualifying listing(s) (< 2)"
     },
     {
@@ -598,22 +602,22 @@
   "categories_built": [
     {
       "category": "med-spa",
-      "pages": 217,
+      "pages": 224,
       "fallback_pages": 0,
-      "clinics": 260
+      "clinics": 297
     },
     {
       "category": "plastic-surgery",
-      "pages": 132,
+      "pages": 150,
       "fallback_pages": 204,
-      "clinics": 51
+      "clinics": 78
     }
   ],
   "nearest_fallback_pages": 204,
   "near_duplicates": {
     "threshold": 0.7,
     "min_listings": 2,
-    "count": 47,
+    "count": 46,
     "pages": [
       {
         "path": "fl/miami-dade/aventura/bbl",
@@ -700,20 +704,6 @@
         "retained_hold": true
       },
       {
-        "path": "fl/miami-dade/brickell/rhinoplasty",
-        "overlap": 0.636,
-        "closest": "fl/miami-dade/miami-lakes/rhinoplasty",
-        "n_listings": 1,
-        "retained_hold": true
-      },
-      {
-        "path": "fl/miami-dade/miami-lakes/rhinoplasty",
-        "overlap": 0.636,
-        "closest": "fl/miami-dade/brickell/rhinoplasty",
-        "n_listings": 1,
-        "retained_hold": true
-      },
-      {
         "path": "fl/palm-beach/boca-raton/bbl",
         "overlap": 0.635,
         "closest": "fl/broward/plantation/bbl",
@@ -759,6 +749,13 @@
         "path": "fl/broward/fort-lauderdale/bbl",
         "overlap": 0.631,
         "closest": "fl/broward/plantation/bbl",
+        "n_listings": 1,
+        "retained_hold": true
+      },
+      {
+        "path": "fl/miami-dade/miami-lakes/rhinoplasty",
+        "overlap": 0.63,
+        "closest": "fl/miami-dade/midtown/rhinoplasty",
         "n_listings": 1,
         "retained_hold": true
       },
@@ -947,13 +944,13 @@
     ]
   },
   "empty_fields": {
-    "unique_clinics": 233,
+    "unique_clinics": 269,
     "missing_phone": 0,
-    "missing_email": 217,
+    "missing_email": 253,
     "missing_address": 0,
-    "missing_booking_url": 86,
-    "price_empty_state_listings": 1867,
-    "price_total_listings": 1975
+    "missing_booking_url": 123,
+    "price_empty_state_listings": 2061,
+    "price_total_listings": 2174
   },
   "mode": "enforced",
   "thresholds_used": {

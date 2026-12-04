@@ -182,7 +182,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">The Beauty Clinic (Aventura)</div>
+        <div class="name"><a href="/providers/the-beauty-clinic-aventura/">The Beauty Clinic (Aventura)</a></div>
         <div class="meta">Aventura</div>
         <div class="meta">18157 Biscayne Blvd, Aventura, FL 33160</div>
         <div class="stats">
@@ -197,18 +197,18 @@
         </div>
       </div>
       <div class="actions">
-
+        
         <a class="btn primary" href="https://thebeautyclinic.com/book-an-appointment/" target="_blank" rel="noopener">Book online</a>
         <a class="btn" href="tel:+13058829439">Call</a>
-
+        
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Beauty%20Clinic%20%28Aventura%29%2018157%20Biscayne%20Blvd%2C%20Aventura%2C%20FL%2033160" target="_blank" rel="noopener nofollow">View on Google</a>
       </div>
     </article>
     <article class="clinic">
       <div>
-
-
-        <div class="name">4Ever Young Aventura</div>
+        
+        
+        <div class="name"><a href="/providers/4ever-young-aventura/">4Ever Young Aventura</a></div>
         <div class="meta">Aventura</div>
         <div class="meta">2875 NE 191st St, Suite 102, Aventura, FL 33180</div>
         <div class="stats">
@@ -234,7 +234,7 @@
       <div>
         
         
-        <div class="name">Med Aesthetics Miami (Aventura)</div>
+        <div class="name"><a href="/providers/med-aesthetics-miami-aventura/">Med Aesthetics Miami (Aventura)</a></div>
         <div class="meta">Aventura</div>
         <div class="meta">20200 W Dixie Hwy, Suite G-11, Aventura, FL 33180</div>
         <div class="stats">
@@ -306,6 +306,7 @@
         <li><a href="/fl/miami-dade/doral/lip-filler/">Lip filler in Doral</a></li>
         <li><a href="/fl/miami-dade/hialeah/lip-filler/">Lip filler in Hialeah</a></li>
         <li><a href="/fl/miami-dade/kendall/lip-filler/">Lip filler in Kendall</a></li>
+        <li><a href="/fl/miami-dade/miami/lip-filler/">Lip filler in Miami</a></li>
         <li><a href="/fl/miami-dade/miami-lakes/lip-filler/">Lip filler in Miami Lakes</a></li>
         <li><a href="/fl/miami-dade/miami-springs/lip-filler/">Lip filler in Miami Springs</a></li>
         <li><a href="/fl/miami-dade/midtown/lip-filler/">Lip filler in Midtown</a></li>
@@ -333,28 +334,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Aventura provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="aventura/lip-filler" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Lip filler</option></select>
+      <select id="lf-treatment" name="treatment"><option>Lip filler</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -362,9 +366,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

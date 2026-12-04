@@ -64,7 +64,7 @@
     </div>
 
     <!-- Social proof bar -->
-    <div class="proof-bar" style="margin-top:20px"><span>234 verified providers</span><span>510 listing pages</span><span>4.8 avg Google rating</span>
+    <div class="proof-bar" style="margin-top:20px"><span>297 verified providers</span><span>578 listing pages</span><span>4.8 avg Google rating</span>
       <span>3 featured slots max per page</span>
     </div>
 
@@ -164,7 +164,7 @@
       Only 3 featured slots per city page. Popular cities fill quickly.
     </div>
 
-    <form id="adv-form" novalidate data-crm-flag="campaigns_prospect" data-route="bonalta-campaigns-prospect" style="margin-top:20px">
+    <form id="adv-form" class="octoru-form" data-form="advertise-interest" novalidate data-crm-flag="campaigns_prospect" data-route="bonalta-campaigns-prospect" style="margin-top:20px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">
         <div class="field">
           <label for="af-clinic">Clinic name</label>
@@ -196,7 +196,7 @@
         <label for="af-consent">I am authorised to represent this clinic and consent to being contacted about placement availability. I have read the <a href="/privacy">privacy policy</a>.</label>
       </div>
       <button class="btn primary submit" type="submit" style="font-size:16px;padding:14px 28px;border-radius:8px">Check availability &#x2192;</button>
-      <p id="adv-status" class="sub" style="display:none;margin-top:14px"></p>
+      <p id="adv-status" class="sub form-status" style="display:none;margin-top:14px" role="status"></p>
     </form>
   </section>
 
@@ -208,7 +208,7 @@
       <div class="disc">
         <span class="brand" style="font-size:16px">Octoru</span><br>
         Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via Google Places API.
-        <div class="label" style="margin-top:12px">Updated 2026-08-30</div>
+        <div class="label" style="margin-top:12px">Updated 2026-12-04</div>
       </div>
       <div class="links">
         <a href="/">Directory</a>
@@ -220,20 +220,8 @@
   </div>
 </footer>
 
-<script>
-  var form = document.getElementById('adv-form');
-  var status = document.getElementById('adv-status');
-  if (form) {
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // Intake only: deploy-time integration POSTs to CRM pipeline (bonalta-campaigns-prospect)
-      // with campaigns_prospect=true. Checkout via Bonalta Payments hosted (gated).
-      status.style.display = 'block';
-      status.textContent = 'Thanks - we will check availability for your city and treatments and get back to you within one business day.';
-      form.querySelector('.submit').disabled = true;
-    });
-  }
-</script>
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 
 </body>
 </html>

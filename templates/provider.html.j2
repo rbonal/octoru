@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- set _treat_names = p.listings | map(attribute='treatment') | unique | list %}
+<title>{{ p.name }} — {{ p.city_name }}, {{ p.state_abbr }}: Rating, Treatments & Published Prices ({{ year }})</title>
+<meta name="description" content="{{ p.name }} in {{ p.city_name }}, {{ p.state_abbr }}{% if p.rating %}: {{ p.rating }} from {{ p.review_count }} Google reviews{% endif %}. {{ _treat_names[:4] | join(', ') }}{% if _treat_names | length > 4 %} and more{% endif %}. Address, phone{% if p.n_offers %}, published prices{% endif %} — verified by Octoru.">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if not indexable %}
+<!-- Thin-profile guard: too few verified facts to stand alone in the index yet. -->
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" sizes="any" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="https://octoru.com/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Octoru">
+<meta property="og:title" content="{{ p.name }} — {{ p.city_name }}, {{ p.state_abbr }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "@id": {{ (canonical_url ~ "#clinic") | tojson }},
+  "name": {{ p.name | tojson }},
+  "url": {{ canonical_url | tojson }}
+  {%- if p.address %},
+  "address": {{ p.address | tojson }}{% endif %}
+  {%- if p.phone %},
+  "telephone": {{ p.phone | tojson }}{% endif %}
+  {%- if p.website %},
+  "sameAs": [{{ p.website | tojson }}]{% endif %}
+  {%- if p.rating and p.review_count %},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": {{ p.rating | tojson }}, "reviewCount": {{ p.review_count | tojson }}, "bestRating": 5}{% endif %}
+  {%- if _treat_names %},
+  "availableService": [{% for t in _treat_names %}{"@type": "MedicalProcedure", "name": {{ t | tojson }}}{{ "," if not loop.last }}{% endfor %}]{% endif %}
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": {{ (site_url ~ "/") | tojson }}},
+  {"@type": "ListItem", "position": 2, "name": {{ p.city_name | tojson }}, "item": {{ (site_url ~ p.city_url) | tojson }}},
+  {"@type": "ListItem", "position": 3, "name": {{ p.name | tojson }}, "item": {{ canonical_url | tojson }}}
+]}
+</script>
+{%- if faqs %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {%- for f in faqs %}
+  {"@type": "Question", "name": {{ f.q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | tojson }}}}{{ "," if not loop.last }}
+  {%- endfor %}
+]}
+</script>
+{%- endif %}
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-382MGP656E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-382MGP656E');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="/" style="text-decoration:none">
+      <span class="brand-lockup"><svg class="brand-mark" width="28" height="28" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><polygon points="62,47 47,62 25,62 10,47 10,25 25,10 47,10 62,25" fill="#1447E6"/><path d="M27,33 H33 V27 H39 V33 H45 V39 H39 V45 H33 V39 H27 Z" fill="#fff"/></svg><span class="wordmark" style="font-size:21px">octoru</span></span>
+      <div class="label">Med spa &amp; aesthetics directory</div>
+    </a>
+    <span class="label blue">Provider profile</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span class="sep">/</span><a href="{{ p.city_url }}">{{ p.city_name }}</a><span class="sep">/</span><span aria-current="page">{{ p.name }}</span>
+  </nav>
+
+  <section class="hero">
+    <span class="label blue">{{ "Plastic surgery practice" if p.category == "plastic-surgery" else "Med spa & aesthetics provider" }} · {{ p.city_name }}, {{ p.state_abbr }}</span>
+    <h1>{{ p.name }}</h1>
+    <p class="lead">
+      {{ p.name }} is {{ "a plastic surgery practice" if p.category == "plastic-surgery" else "an aesthetics provider" }} at {{ p.address }}.
+      {%- if p.rating and p.review_count %} It holds a {{ p.rating }} average across {{ p.review_count }} Google reviews{% if p.rating_checked %} (checked {{ p.rating_checked }}){% endif %}.{% endif %}
+      Octoru has confirmed {{ _treat_names | length }} treatment{{ "s" if _treat_names | length != 1 }} on its published menu{% if p.n_offers %} and {{ p.n_offers }} published price{{ "s" if p.n_offers != 1 }}{% endif %}.
+    </p>
+  </section>
+
+  <section class="clinics">
+    <article class="clinic{% if p.featured_tier %} featured{% endif %}">
+      <div>
+        {%- if p.featured_tier %}<span class="featured-tag">Featured</span>{% endif %}
+        <div class="name">{{ p.name }}</div>
+        <div class="meta">{{ p.address }}</div>
+        {%- if p.languages %}<div class="meta">Languages: {{ p.languages | join(", ") }}</div>{% endif %}
+        <div class="stats">
+          {% if p.rating %}<span class="stat"><span class="label">Google rating</span><span class="v">{{ p.rating }} ({{ p.review_count }})</span></span>{% endif %}
+          {% if p.phone_display %}<span class="stat"><span class="label">Phone</span><span class="v">{{ p.phone_display }}</span></span>{% endif %}
+          {% if p.last_verified %}<span class="stat"><span class="label">Details checked</span><span class="v">{{ p.last_verified }}</span></span>{% endif %}
+        </div>
+        {%- if p.accreditations %}
+        <div class="accred" title="As listed on the provider's website: {{ p.accreditation_stated }}">
+          <span class="accred-k">✓ Accredited facility</span>
+          {%- for a in p.accreditations %}<span class="accred-badge">{{ a }}</span>{% endfor %}
+          {%- if p.accreditation_source %}<a class="accred-src" href="{{ p.accreditation_source }}" target="_blank" rel="noopener nofollow">source ↗</a>{% endif %}
+        </div>
+        {%- endif %}
+      </div>
+      <div class="actions">
+        {% if p.booking_url -%}
+        <a class="btn primary" href="{{ p.booking_url }}" target="_blank" rel="{{ 'sponsored ' if p.sponsored }}noopener">Book online</a>
+        {%- elif p.phone -%}
+        <a class="btn primary" href="tel:{{ p.phone }}">Call to book</a>
+        {%- endif %}
+        {% if p.phone %}<a class="btn" href="tel:{{ p.phone }}">Call</a>{% endif %}
+        {% if p.website %}<a class="btn" href="{{ p.website }}" target="_blank" rel="{{ 'sponsored ' if p.sponsored }}noopener nofollow">Website</a>{% endif %}
+        {% if p.google_listing_url %}<a class="btn" href="{{ p.google_listing_url }}" target="_blank" rel="noopener nofollow">View on Google</a>{% endif %}
+      </div>
+    </article>
+  </section>
+
+  <section class="guidance">
+    <h2>Treatments and published prices at {{ p.name }}</h2>
+    <p>Each treatment below was confirmed on the practice's own website. A price appears only where the practice publishes one; the position is {{ p.name }}'s place in Octoru's review-weighted ranking for that page.</p>
+    <div class="compare-scroll">
+      <table class="compare-table">
+        <thead><tr><th scope="col">Treatment</th><th scope="col">Published price</th><th scope="col">Compared with</th></tr></thead>
+        <tbody>
+          {%- for l in p.listings %}
+          <tr>
+            <th scope="row"><a href="{{ l.url }}">{{ l.treatment }} in {{ l.city_name }}</a></th>
+            <td>
+              {%- if l.offers %}
+              {%- for o in l.offers %}
+              <div><strong>{% if o.starting %}From {% endif %}{{ o.amount }}</strong> · {{ o.label }}
+                <a class="price-src" href="{{ o.source_url }}" rel="noopener nofollow" target="_blank">Source</a>
+                <span class="meta">· checked {{ o.checked }}</span></div>
+              {%- endfor %}
+              {%- else %}<span class="muted">Not published — request a quote</span>{% endif %}
+            </td>
+            <td>{% if l.position %}#{{ l.position }} of {{ l.n_organic }}{% else %}{{ l.n_providers }}{% endif %} provider{{ "s" if l.n_providers != 1 }} · <a href="{{ l.url }}">compare</a></td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {%- if p.surgeons %}
+  <section class="guidance">
+    <h2>Surgeons at {{ p.name }}</h2>
+    <div class="surgeons">
+      {%- for s in p.surgeons %}
+      <div class="surgeon">
+        <span class="surgeon-name">{{ s.name }}</span>
+        {%- if s.credentials_text %}<span class="surgeon-cred">{{ s.credentials_text }}</span>{% endif %}
+        <span class="meta">Listed for: {{ s.procedures | join(", ") }}</span>
+        {%- if s.credentials_source %}<a class="surgeon-src" href="{{ s.credentials_source }}" target="_blank" rel="noopener nofollow">Credentials as listed on the provider's website ↗</a>{% endif %}
+      </div>
+      {%- endfor %}
+      <p class="surgeon-disclaimer">Credentials are shown as the practice states them. The rating above is for the practice, not an individual surgeon. Confirm credentials and facility accreditation at your consultation.</p>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if faqs %}
+  <section class="faq-section" id="faq">
+    <h2>Questions about {{ p.name }}</h2>
+    <div class="faq-list">
+      {%- for f in faqs %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary class="faq-q">{{ f.q }}</summary>
+        <div class="faq-a"><p>{{ f.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if show_peers and peers %}
+  <section class="crosslinks">
+    <h2>Other providers in {{ p.city_name }}</h2>
+    <ul>
+      {%- for q in peers %}
+      <li><a href="{{ q.url }}">{{ q.name }}</a>{% if q.rating %} · {{ q.rating }} ({{ q.review_count }}){% endif %}</li>
+      {%- endfor %}
+      <li><a href="{{ p.city_url }}">All providers in {{ p.city_name }} →</a></li>
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="guidance" id="owner">
+    <h2>Do you own or manage {{ p.name }}?</h2>
+    <p>This profile is free and was built from public information. You can correct any detail, add prices, hours and a booking link, and get the profile marked as claimed.</p>
+    <p><a class="btn primary" href="/claim.html?clinic={{ p.slug | urlencode }}&amp;name={{ p.name | urlencode }}">Claim this profile (free)</a>
+       {%- if not p.featured_tier %} <a class="btn" href="/advertise.html?clinic={{ p.slug | urlencode }}">See paid options</a>{% endif %}</p>
+    <p class="meta">Show patients you are listed — paste this on your website:</p>
+    <pre class="data" style="white-space:pre-wrap;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:6px">&lt;a href="{{ canonical_url }}"&gt;&lt;img src="{{ site_url }}/assets/badge-listed.svg" alt="{{ p.name }} on Octoru" width="180" height="56"&gt;&lt;/a&gt;</pre>
+  </section>
+
+  <section class="lead-form" id="quote">
+    <h2>Ask {{ p.name }} for a quote</h2>
+    <p class="sub">A free inquiry. Octoru forwards your message to this provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="{{ p.slug }}" novalidate>
+      <div class="field"><label for="lf-name">Name</label><input id="lf-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="lf-phone">Phone</label><input id="lf-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="lf-email">Email</label><input id="lf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="lf-treatment">Treatment</label>
+        <select id="lf-treatment" name="treatment">{% for t in _treat_names %}<option>{{ t }}</option>{% endfor %}</select></div>
+      <div class="consent">
+        <input id="lf-consent" name="consent" type="checkbox" required>
+        <label for="lf-consent">I consent to being contacted about my inquiry and have read the
+          <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
+      </div>
+      <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+      <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Octoru is an independent med spa &amp; aesthetics directory. Profiles reflect publicly available information; ratings are sourced via permitted APIs and no review text is republished.
+    <a href="/providers/">All providers</a> · <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a>
+    <div class="label" style="margin-top:10px;">Last updated {{ last_updated }}</div>
+  </div>
+</footer>
+<script>window.OCTORU_LEAD_ENDPOINT = {{ lead_endpoint | tojson }};</script>
+<script src="/assets/forms.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ config seed_scope.geo tree (builder reads, never invents, cannot edit config).
 Back-compat: if config has only the flat seed_scope.neighborhoods, those are treated
 as active cities in Miami-Dade, Florida.
 """
-import json, sys, datetime, urllib.parse, math, re
+import json, sys, datetime, urllib.parse, math, re, os
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from scipy.stats import beta as scipy_beta   # exact Beta quantile for provider ranking
@@ -1772,6 +1772,7 @@ def page_summary(page):
         "category": page.get("category", DEFAULT_CATEGORY),
         "fallback": bool(page.get("fallback")),
         "n_clinics": len(page.get("clinics", [])),
+        "clinic_slugs": [c.get("slug") or c.get("name") for c in page.get("clinics", [])],
         "near_duplicate": bool(page.get("near_duplicate")),
         "n_priced": page["cost"]["count_priced"],
     }
@@ -1917,6 +1918,7 @@ def _city_providers(pages):
             key = c.get("slug") or c.get("name")
             row = byslug.setdefault(key, {
                 "slug": c.get("slug"), "name": c.get("name"), "address": c.get("address"),
+                "profile_url": c.get("profile_url"),
                 "phone_display": c.get("phone_display"), "booking_url": c.get("booking_url"),
                 "google_listing_url": c.get("google_listing_url"),
                 "rating": c.get("rating"), "review_count": c.get("review_count"),
@@ -2068,7 +2070,9 @@ def render_index(summaries):
                        "name": f'{c["name"]}, {c["state_name"]}', "n_cities": len(cities), "cities": cities})
 
     stats = {
-        "listings": sum(s["n_clinics"] for s in real),
+        # UNIQUE providers. The old figure summed provider-x-page placements, so one clinic
+        # listed on 8 treatment pages counted 8 times ("1,154 listings" for ~270 clinics).
+        "listings": len({slug for s in real for slug in s.get("clinic_slugs", [])}),
         "cities": len({(s["state"], s["county"], s["city"]) for s in real}),
         "counties": len(counties),
     }
@@ -2120,7 +2124,7 @@ def render_index(summaries):
             "noun": _category_noun(cat),
             "cards": treatment_cards(cat_real, treats),
             "n_cities": len({(s["state"], s["county"], s["city"]) for s in cat_real}),
-            "n_listings": sum(s["n_clinics"] for s in cat_real),
+            "n_listings": len({slug for s in cat_real for slug in s.get("clinic_slugs", [])}),
         })
     category_names = [c["name"] for c in categories]
 
@@ -2351,6 +2355,187 @@ def render_metro_hubs(summaries):
     return urls
 
 
+
+# ============================================================================
+# Provider profiles (v4) — one page per verified provider at /providers/<slug>/.
+#
+# Why: ~80% of the queries Octoru ranks for are a CLINIC'S OWN NAME ("<clinic> reviews",
+# "<clinic> <city>", its street address), and they were landing on city hubs because no
+# page existed for the clinic itself. The profile is also the unit a clinic claims,
+# corrects, links to (badge) and upgrades — the directory's actual product.
+#
+# Integrity: a profile is assembled ONLY from fields already shown on gated listing
+# pages (API rating, own-site-confirmed treatments, published prices with source,
+# as-stated credentials). Nothing is inferred, summarised from reviews, or invented.
+# A provider gets a profile only if it appears on at least one built, non-fallback page.
+# ----------------------------------------------------------------------------
+PROVIDER_DIR = "providers"
+# Operator-set at deploy time (Cloudflare build env). Empty = forms refuse honestly
+# instead of pretending to send. The builder never sets or reads the destination itself.
+LEAD_ENDPOINT = os.environ.get("OCTORU_LEAD_ENDPOINT", "").strip()
+
+
+env.globals["lead_endpoint"] = LEAD_ENDPOINT
+
+
+def provider_url(slug):
+    return f"/{PROVIDER_DIR}/{slug}/"
+
+
+def _checked_date(raw):
+    m = re.match(r"\d{4}-\d{2}-\d{2}", str(raw.get("rating_checked") or raw.get("last_verified") or ""))
+    return m.group(0) if m else None
+
+
+def _website_of(raw):
+    w = raw.get("website")
+    if w:
+        return w
+    for src in raw.get("sources") or []:
+        if isinstance(src, str) and src.startswith("http"):
+            u = urllib.parse.urlsplit(src)
+            return f"{u.scheme}://{u.netloc}/"
+    return None
+
+
+def build_provider_profiles(pages, raw_clinics):
+    """slug -> profile dict, from gated pages only. Also stamps `profile_url` onto every
+    clinic card on those pages so listing pages link to the profile."""
+    raw_by_slug = {c.get("slug"): c for c in raw_clinics if c.get("slug")}
+    profiles = {}
+    for page in pages:
+        if page.get("fallback"):
+            continue
+        geo, t = page["geo"], page["treatment"]
+        organic = [c for c in page.get("clinics", []) if not c.get("featured_tier")]
+        for c in page.get("clinics", []):
+            slug = c.get("slug")
+            if not slug or slug not in raw_by_slug:
+                continue
+            raw = raw_by_slug[slug]
+            prof = profiles.setdefault(slug, {
+                "slug": slug, "name": c.get("name"), "url": provider_url(slug),
+                "address": c.get("address"), "phone": c.get("phone"),
+                "phone_display": c.get("phone_display"), "booking_url": c.get("booking_url"),
+                "google_listing_url": c.get("google_listing_url"),
+                "website": _website_of(raw),
+                "rating": c.get("rating"), "review_count": c.get("review_count"),
+                "rating_checked": _checked_date(raw),
+                "last_verified": raw.get("last_verified") or _checked_date(raw),
+                "languages": c.get("languages") or [],
+                "accreditations": c.get("accreditations") or [],
+                "accreditation_stated": c.get("accreditation_stated"),
+                "accreditation_source": c.get("accreditation_source"),
+                "category": _clinic_category(raw),
+                "featured_tier": c.get("featured_tier", 0),
+                "sponsored": c.get("sponsored", False),
+                "has_real_clinic_data": c.get("has_real_clinic_data", False),
+                "uses_scraped_review_text": c.get("uses_scraped_review_text", False),
+                "has_before_after": c.get("has_before_after", False),
+                "before_after_consent": c.get("before_after_consent", False),
+                "geo": geo, "city_name": geo["city_name"], "state_abbr": geo["state_abbr"],
+                "city_url": f'/{geo["state"]}/{geo["county"]}/{geo["city"]}/',
+                "listings": [], "surgeons": {},
+            })
+            position = organic.index(c) + 1 if c in organic else None
+            prof["listings"].append({
+                "treatment": t["name"], "treatment_slug": t["slug"],
+                "url": page_url(geo, t["slug"]), "city_name": geo["city_name"],
+                "n_providers": len(page.get("clinics", [])),
+                "position": position, "n_organic": len(organic),
+                "offers": c.get("price_offers") or [],
+                "indexable": not page.get("near_duplicate"),
+            })
+            for sg in c.get("surgeons") or []:
+                entry = prof["surgeons"].setdefault(sg.get("name"), dict(sg, procedures=[]))
+                if t["name"] not in entry["procedures"]:
+                    entry["procedures"].append(t["name"])
+            c["profile_url"] = prof["url"]
+    for prof in profiles.values():
+        prof["listings"].sort(key=lambda l: l["treatment"])
+        prof["surgeons"] = list(prof["surgeons"].values())
+        prof["n_offers"] = sum(len(l["offers"]) for l in prof["listings"])
+    return profiles
+
+
+def _provider_faqs(p):
+    """Questions answered ONLY from the provider's own verified fields."""
+    name, faqs = p["name"], []
+    if p.get("address"):
+        faqs.append({"q": f"Where is {name} located?",
+                     "a": f"{name} is at {p['address']}." + (f" Phone: {p['phone_display']}." if p.get("phone_display") else "")})
+    treatments = sorted({l["treatment"] for l in p["listings"]})
+    if treatments:
+        faqs.append({"q": f"What treatments does {name} offer?",
+                     "a": f"Octoru has confirmed these on {name}'s own published menu: {', '.join(treatments)}. "
+                          "The practice may offer more; this list covers only what Octoru has verified."})
+    if p.get("rating") and p.get("review_count"):
+        when = f" as of {p['rating_checked']}" if p.get("rating_checked") else ""
+        faqs.append({"q": f"What is {name}'s Google rating?",
+                     "a": f"{name} holds a {p['rating']} average across {p['review_count']} Google reviews{when}. "
+                          "Octoru shows the rating and count only; it does not copy review text."})
+    priced = [(l["treatment"], o) for l in p["listings"] for o in l["offers"]]
+    if priced:
+        bits = [f"{t}: {'from ' if o.get('starting') else ''}{o.get('amount')} ({o.get('label')})" for t, o in priced[:4]]
+        faqs.append({"q": f"How much does {name} charge?",
+                     "a": f"Prices {name} publishes on its own website: " + "; ".join(bits) +
+                          ". Each figure links to its source and the date it was checked. Final pricing is set at consultation."})
+    else:
+        faqs.append({"q": f"Does {name} publish its prices?",
+                     "a": f"Octoru found no published price on {name}'s website when it was last checked, so no figure is shown. "
+                          "Ask the practice for a written quote before you book."})
+    return faqs
+
+
+def _provider_indexable(p):
+    """Index only profiles with enough real substance to stand alone."""
+    facts = sum([bool(p.get("rating") and p.get("review_count")), bool(p.get("address")),
+                 bool(p.get("phone")), len(p["listings"]) >= 2, p["n_offers"] > 0,
+                 bool(p.get("surgeons")), bool(p.get("accreditations"))])
+    return facts >= 4
+
+
+def render_providers(profiles):
+    """Write /providers/<slug>/ for every profile + the /providers/ index. Returns the
+    sitemap URLs (indexable profiles only)."""
+    if not profiles:
+        return []
+    by_city = {}
+    for p in profiles.values():
+        by_city.setdefault(p["city_url"], []).append(p)
+    urls, built, held = [], 0, 0
+    tpl = env.get_template("provider.html.j2")
+    today = datetime.date.today().isoformat()
+    for slug, p in sorted(profiles.items()):
+        # Same gate as listing pages, applied to the single provider.
+        if (not p.get("has_real_clinic_data") or p.get("uses_scraped_review_text")
+                or (p.get("has_before_after") and not p.get("before_after_consent"))):
+            held += 1
+            print(f"[builder] provider profile held (quality gate): {slug}")
+            continue
+        peers = [q for q in by_city[p["city_url"]] if q["slug"] != slug and q.get("rating")]
+        peers = rank_providers(peers)[:4]
+        indexable = _provider_indexable(p)
+        html = tpl.render(p=p, faqs=_provider_faqs(p), peers=peers, indexable=indexable,
+                          # Paid/claimed profiles do not carry other providers on their page.
+                          show_peers=not (p.get("featured_tier") or p.get("sponsored")),
+                          canonical_url=SITE_URL + p["url"], site_url=SITE_URL,
+                          last_updated=today, year=today[:4])
+        _write(f"{PROVIDER_DIR}/{slug}/index.html", html)
+        built += 1
+        if indexable:
+            urls.append(p["url"])
+    groups = [{"city_name": ps[0]["city_name"], "city_url": cu,
+               "providers": sorted(ps, key=lambda q: q["name"].lower())}
+              for cu, ps in sorted(by_city.items(), key=lambda kv: kv[1][0]["city_name"])]
+    _write(f"{PROVIDER_DIR}/index.html", env.get_template("providers-index.html.j2").render(
+        groups=groups, n=built, canonical_url=f"{SITE_URL}/{PROVIDER_DIR}/", site_url=SITE_URL,
+        last_updated=today))
+    urls.insert(0, f"/{PROVIDER_DIR}/")
+    print(f"[builder] built {built} provider profiles ({len(urls) - 1} indexable, {held} held) + /providers/ index")
+    return urls
+
+
 def render_sitemap(summaries, guide_urls=None):
     urls = ["/", "/claim.html", "/advertise.html", "/privacy"]
     seen_hubs = set()
@@ -2522,6 +2707,9 @@ def main():
             print(f"[builder]   {d['overlap']:.0%} {d['path']} "
                   f"({d['n_listings']} listing(s), closest: {d['closest']})")
 
+    # v4: provider profiles. Built from the gated pages; stamps profile_url on each card.
+    profiles = build_provider_profiles(passed, load_clinics())
+
     summaries = []
     for page in passed:
         out = render(page, page_links(page, passed))
@@ -2547,7 +2735,8 @@ def main():
     # and 404 in Search Console. Guard: grep -c 'render_metros(summaries)' builder/build.py == 1
     metro_urls = render_metros(summaries)
     metro_hub_urls = render_metro_hubs(summaries)
-    render_sitemap(summaries, guide_urls + learn_urls + metro_urls + metro_hub_urls)
+    provider_urls = render_providers(profiles)
+    render_sitemap(summaries, guide_urls + learn_urls + metro_urls + metro_hub_urls + provider_urls)
     # Octoru favicon — inline vector octagon mark (NOT a bitmap). Served at site root /favicon.svg.
     _write("favicon.svg",
            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">'

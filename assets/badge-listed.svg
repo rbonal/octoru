@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="56" viewBox="0 0 180 56" role="img" aria-label="Listed on Octoru">
+  <rect x="0.5" y="0.5" width="179" height="55" rx="8" fill="#fff" stroke="#1447E6"/>
+  <g transform="translate(10,10) scale(0.5)"><polygon points="62,47 47,62 25,62 10,47 10,25 25,10 47,10 62,25" fill="#1447E6"/><path d="M27,33 H33 V27 H39 V33 H45 V39 H39 V45 H33 V39 H27 Z" fill="#fff"/></g>
+  <text x="52" y="25" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#475467">Listed on</text>
+  <text x="52" y="43" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#101828">octoru</text>
+</svg>

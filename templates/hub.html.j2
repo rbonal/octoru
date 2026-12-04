@@ -184,7 +184,7 @@
           {%- for p in providers %}
           <tr{% if p.featured_tier and p.featured_tier > 0 %} class="is-featured"{% endif %}>
             <th scope="row">
-              <span class="cmp-name">{{ p.name }}</span>
+              <span class="cmp-name">{% if p.profile_url %}<a href="{{ p.profile_url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</span>
               {%- if p.featured_tier and p.featured_tier > 0 %}<span class="featured-tag">Featured</span>{% endif %}
               {%- if p.accreditations %}<span class="cmp-accred">✓ Accredited facility</span>{% endif %}
               {%- if p.address %}<span class="cmp-addr">{{ p.address }}</span>{% endif %}

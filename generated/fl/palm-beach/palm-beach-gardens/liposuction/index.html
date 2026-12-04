@@ -180,7 +180,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Hass Plastic Surgery &amp; MediSpa</div>
+        <div class="name"><a href="/providers/hass-plastic-surgery-medispa/">Hass Plastic Surgery &amp; MediSpa</a></div>
         <div class="meta">Palm Beach Gardens</div>
         <div class="meta">2401 PGA Blvd., Suite 150, Palm Beach Gardens, FL 33410</div>
         <div class="stats">
@@ -213,7 +213,7 @@
       <div>
         
         
-        <div class="name">Palm Beach Plastic &amp; Cosmetic Surgery</div>
+        <div class="name"><a href="/providers/palm-beach-plastic-cosmetic-surgery/">Palm Beach Plastic &amp; Cosmetic Surgery</a></div>
         <div class="meta">Palm Beach Gardens</div>
         <div class="meta">1411 N. Flagler Dr., Suite 5800, Palm Beach Gardens, FL 33418</div>
         <div class="stats">
@@ -246,7 +246,7 @@
       <div>
         
         
-        <div class="name">Lickstein Plastic Surgery</div>
+        <div class="name"><a href="/providers/lickstein-plastic-surgery/">Lickstein Plastic Surgery</a></div>
         <div class="meta">Palm Beach Gardens</div>
         <div class="meta">5540 PGA Boulevard, Suite 200, Palm Beach Gardens, FL 33418</div>
         <div class="stats">
@@ -339,28 +339,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Palm Beach Gardens provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="palm-beach-gardens/liposuction" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Liposuction</option></select>
+      <select id="lf-treatment" name="treatment"><option>Liposuction</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -368,9 +371,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

@@ -175,7 +175,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">University Park Dermatology &amp; Medical Spa</div>
+        <div class="name"><a href="/providers/university-park-dermatology-sarasota/">University Park Dermatology &amp; Medical Spa</a></div>
         <div class="meta">Sarasota</div>
         <div class="meta">8451 N Shade Ave Ste 205, Sarasota, FL 34243</div>
         <div class="stats">
@@ -201,7 +201,7 @@
       <div>
         
         
-        <div class="name">Elite Medical Spa of Sarasota</div>
+        <div class="name"><a href="/providers/elite-medical-spa-sarasota/">Elite Medical Spa of Sarasota</a></div>
         <div class="meta">Sarasota</div>
         <div class="meta">6355 Initiative Blvd Suite 100, Sarasota, FL 34240</div>
         <div class="stats">
@@ -227,7 +227,7 @@
       <div>
         
         
-        <div class="name">Sarasota Plastic Surgery Center &amp; Med Spa</div>
+        <div class="name"><a href="/providers/sarasota-plastic-surgery-center-med-spa/">Sarasota Plastic Surgery Center &amp; Med Spa</a></div>
         <div class="meta">Sarasota</div>
         <div class="meta">2255 S Tamiami Trl, Sarasota, FL 34239</div>
         <div class="stats">
@@ -235,7 +235,7 @@
           <span class="stat empty">Request a quote</span>
           <span class="stat"><span class="label">Phone</span><span class="v">(941) 366-8897</span></span>
         </div>
-        <div class="tags"><span class="tag">Botox</span><span class="tag">Lip filler</span><span class="tag">Laser hair removal</span><span class="tag">Microneedling</span><span class="tag">HydraFacial</span><span class="tag">Chemical peel</span><span class="tag">CoolSculpting</span></div>
+        <div class="tags"><span class="tag">Botox</span><span class="tag">Lip filler</span><span class="tag">Laser hair removal</span><span class="tag">Microneedling</span><span class="tag">HydraFacial</span><span class="tag">Chemical peel</span><span class="tag">CoolSculpting</span><span class="tag">Facelift</span><span class="tag">Tummy Tuck</span><span class="tag">Mommy Makeover</span><span class="tag">Breast Augmentation</span></div>
         <div class="claim-line">
           <a href="/claim.html?clinic=sarasota-plastic-surgery-center-med-spa&amp;name=Sarasota%20Plastic%20Surgery%20Center%20%26%20Med%20Spa">Own this clinic? Claim or correct this listing</a>
           · <a href="/advertise.html?clinic=sarasota-plastic-surgery-center-med-spa&amp;city=sarasota" class="featured-cta">Get featured →</a>
@@ -303,28 +303,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Sarasota provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="sarasota/hydrafacial" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>HydraFacial</option></select>
+      <select id="lf-treatment" name="treatment"><option>HydraFacial</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -332,9 +335,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

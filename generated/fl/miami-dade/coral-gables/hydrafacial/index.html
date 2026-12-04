@@ -176,7 +176,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Martha Viera MD Dermatology</div>
+        <div class="name"><a href="/providers/martha-viera-md-coral-gables/">Martha Viera MD Dermatology</a></div>
         <div class="meta">Coral Gables</div>
         <div class="meta">4950 S Le Jeune Rd Ste H, Coral Gables, FL 33146</div>
         <div class="stats">
@@ -202,7 +202,7 @@
       <div>
         
         
-        <div class="name">Miami Skin &amp; Vein</div>
+        <div class="name"><a href="/providers/miami-skin-vein/">Miami Skin &amp; Vein</a></div>
         <div class="meta">Coral Gables</div>
         <div class="meta">6705 Red Rd, Suite 608, Coral Gables, FL 33143</div>
         <div class="stats">
@@ -211,13 +211,13 @@
           <span class="stat"><span class="label">Phone</span><span class="v">(786) 618-5039</span></span>
         </div>
         <ul aria-label="Published offers from Miami Skin &amp; Vein" style="padding-inline-start:1.25rem">
-
+          
           <li style="margin-block:.45rem"><strong>$300</strong> · per session
-
+            
             <a class="price-src" href="https://www.miamiskinandvein.com/pricing/" rel="noopener nofollow" target="_blank">Source</a>
             <span class="meta">· Checked 2026-08-10</span>
           </li>
-
+          
         </ul>
         <div class="tags"><span class="tag">Botox</span><span class="tag">Lip filler</span><span class="tag">Microneedling</span><span class="tag">HydraFacial</span><span class="tag">Dermal fillers</span></div>
         <div class="claim-line">
@@ -235,9 +235,9 @@
     </article>
     <article class="clinic">
       <div>
-
-
-        <div class="name">Med Aesthetics Miami (Coral Gables)</div>
+        
+        
+        <div class="name"><a href="/providers/med-aesthetics-miami-coral-gables/">Med Aesthetics Miami (Coral Gables)</a></div>
         <div class="meta">Coral Gables</div>
         <div class="meta">2020 Ponce de Leon Blvd, Suite 106, Coral Gables, FL 33134</div>
         <div class="stats">
@@ -252,10 +252,10 @@
         </div>
       </div>
       <div class="actions">
-
+        
         <a class="btn primary" href="https://www.medaestheticsmiami.com/appointments/" target="_blank" rel="noopener">Book online</a>
         <a class="btn" href="tel:+13053567402">Call</a>
-
+        
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Med%20Aesthetics%20Miami%20%28Coral%20Gables%29%202020%20Ponce%20de%20Leon%20Blvd%2C%20Suite%20106%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener nofollow">View on Google</a>
       </div>
     </article>
@@ -301,6 +301,7 @@
         <li><a href="/fl/miami-dade/aventura/hydrafacial/">HydraFacial in Aventura</a></li>
         <li><a href="/fl/miami-dade/brickell/hydrafacial/">HydraFacial in Brickell</a></li>
         <li><a href="/fl/miami-dade/doral/hydrafacial/">HydraFacial in Doral</a></li>
+        <li><a href="/fl/miami-dade/miami/hydrafacial/">HydraFacial in Miami</a></li>
         <li><a href="/fl/miami-dade/midtown/hydrafacial/">HydraFacial in Midtown</a></li>
         <li><a href="/fl/miami-dade/south-beach/hydrafacial/">HydraFacial in South Beach</a></li>
         <li><a href="/fl/miami-dade/sunny-isles-beach/hydrafacial/">HydraFacial in Sunny Isles Beach</a></li>
@@ -324,28 +325,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Coral Gables provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="coral-gables/hydrafacial" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>HydraFacial</option></select>
+      <select id="lf-treatment" name="treatment"><option>HydraFacial</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -353,9 +357,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>
