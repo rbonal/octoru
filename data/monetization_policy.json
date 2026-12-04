@@ -65,5 +65,7 @@
   },
   "evaluator_signals": {
     "_note": "The evaluator's 'qualified_leads_month' and 'lead_to_consult_rate' are PERFORMANCE SIGNALS only — they measure whether the directory is generating value that justifies build spend. They do NOT represent billable amounts or a per-lead revenue mechanism."
-  }
+  },
+  "lead_endpoint": "https://formspree.io/f/mvkrplpl",
+  "_lead_endpoint_note": "Set 2026-12-04 at the operator's direction: Formspree form 'Octoru inquiries' in the operator's own account, delivering to the operator's email. Form-to-email only; no CRM. The OCTORU_LEAD_ENDPOINT build variable overrides this if set. The URL is public by design (it appears in page source)."
 }

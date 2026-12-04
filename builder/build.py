@@ -2373,7 +2373,14 @@ def render_metro_hubs(summaries):
 PROVIDER_DIR = "providers"
 # Operator-set at deploy time (Cloudflare build env). Empty = forms refuse honestly
 # instead of pretending to send. The builder never sets or reads the destination itself.
-LEAD_ENDPOINT = os.environ.get("OCTORU_LEAD_ENDPOINT", "").strip()
+def _policy_lead_endpoint():
+    try:
+        return (json.loads((ROOT / "data" / "monetization_policy.json").read_text()).get("lead_endpoint") or "")
+    except Exception:
+        return ""
+
+
+LEAD_ENDPOINT = (os.environ.get("OCTORU_LEAD_ENDPOINT") or _policy_lead_endpoint()).strip()
 
 
 env.globals["lead_endpoint"] = LEAD_ENDPOINT
