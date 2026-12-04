@@ -7,16 +7,10 @@
   },
   "last_run": {
     "at": "2026-12-04",
-    "status": "verified local build on feat/provider-profiles-and-working-forms; not merged, not deployed",
-    "reason": "operator-requested strategy review + provider-first build (seo/GROWTH_PLAN_v4.md)",
-    "treatment_pages": 578,
-    "provider_profiles": 270,
-    "provider_profiles_indexable": 260,
-    "sitemap_urls": 1059,
-    "verify_build": "PASS",
-    "tokens": 400000,
+    "status": "growth engine run 1: measured (backlinks), 40 claim-email drafts, /about built; nothing pushed (no repo write access)",
+    "tokens": 250000,
     "token_accounting": "Conservative estimate; exact session token count unavailable.",
-    "needs_human": "v4-provider-first-2026-12-04"
+    "needs_human": "growth-engine-2026-12-04-run1"
   },
   "2026-08": {
     "tokens": 0,
@@ -29,8 +23,8 @@
     "pages_built": 978
   },
   "2026-12": {
-    "tokens": 520000,
-    "runs": 2,
+    "tokens": 770000,
+    "runs": 3,
     "pages_built": 849,
     "token_accounting": "Conservative estimate; exact session token count unavailable."
   }

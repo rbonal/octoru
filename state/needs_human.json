@@ -373,6 +373,25 @@
         "prices": "Operator delegated tier pricing; set in data/monetization_policy.json (Claimed free, Verified $49/mo, City sponsor $299/mo).",
         "lead_endpoint": "Operator does not want the CRM connected yet. OCTORU_LEAD_ENDPOINT can be a form-to-email URL instead; the operator creates that account."
       }
+    },
+    {
+      "id": "growth-engine-2026-12-04-run1",
+      "opened_at": "2026-12-04",
+      "opened_by": "growth engine (weekly task, manual first run)",
+      "blocking": true,
+      "severity": "operator-action-required",
+      "summary": "The weekly growth task cannot open PRs: the git proxy refused pushes to rbonal/octoru because the repository is not in this scheduled task's authorized repository set. Work from this run is in patches handed over outside the repo.",
+      "operator_actions": [
+        "In a new claude.ai chat, ask Claude to add rbonal/octoru to the repositories this task can use, then recreate the scheduled task from that chat. Until then every run can measure but not ship.",
+        "Apply and PR the two patches from this run (seo/claim-emails-and-brand-sample \u2192 auto-merge path; feat/about-page \u2192 you review and merge).",
+        "Send the 40 claim emails in state/outreach/2026-12-04/claim-emails.md (Miami-Dade surgery first). Record Sent/Reply/Claimed/Badge live in its tracking table.",
+        "Confirm the /about wording, especially that privacy@bonalta.com is the right corrections contact and whether the page should name who runs Octoru."
+      ],
+      "not_verified": [
+        "Brand test day-0 reading (DataForSEO SERP connection lost twice)",
+        "Search Console numbers this run (baseline row from earlier today used)",
+        "Formspree submissions"
+      ]
     }
   ],
   "_resolved": [
