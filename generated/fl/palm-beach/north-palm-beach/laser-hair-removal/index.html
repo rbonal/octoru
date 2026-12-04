@@ -136,7 +136,7 @@
     <span class="label blue">Laser hair removal</span>
     <h1>Laser hair removal in North Palm Beach, FL</h1>
     <p class="lead">Compare 2 verified Laser hair removal providers in North Palm Beach. Each listing below shows the clinic&#39;s address, phone, treatments, and verified Google rating so you can compare before booking a consultation. North Palm Beach is a waterfront village between Palm Beach Gardens and West Palm Beach, with strong boating culture and a small but well-curated selection of aesthetic providers.</p>
-    <div class="updated label">Updated 2026-11-14 · ratings via Google</div>
+    <div class="updated label">Updated 2026-12-04 · ratings via Google</div>
   </section><section class="costblock">
     <div class="cost-observed">
       <span class="label">Local pricing</span>
@@ -160,7 +160,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">The Garden Medical Spa</div>
+        <div class="name"><a href="/providers/the-garden-medical-spa/">The Garden Medical Spa</a></div>
         <div class="meta">North Palm Beach</div>
         <div class="meta">1201 US-1, Suite 9, North Palm Beach, FL 33408</div>
         <div class="stats">
@@ -186,7 +186,7 @@
       <div>
         
         
-        <div class="name">North Palm Beach Aesthetics</div>
+        <div class="name"><a href="/providers/north-palm-beach-aesthetics/">North Palm Beach Aesthetics</a></div>
         <div class="meta">North Palm Beach</div>
         <div class="meta">700 US Hwy 1, Suite D, North Palm Beach, FL 33408</div>
         <div class="stats">
@@ -272,28 +272,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching North Palm Beach provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="north-palm-beach/laser-hair-removal" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Laser hair removal</option></select>
+      <select id="lf-treatment" name="treatment"><option>Laser hair removal</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -301,9 +304,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "https://formspree.io/f/mvkrplpl";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

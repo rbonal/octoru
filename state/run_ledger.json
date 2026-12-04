@@ -6,20 +6,17 @@
     "pages_built": 121
   },
   "last_run": {
-    "at": "2026-11-14",
-    "status": "verified local build; CRM staging verification pending",
-    "build_commit": "5ed8c5489014ad16852cd935d32bd61fb804c4f7",
-    "pages_touched": 864,
-    "rendered_html_outputs": 1044,
-    "treatment_pages_verified": 553,
-    "local_guides_verified": 349,
-    "services": 15,
-    "markets_with_rendered_treatment_pages": 52,
-    "completeness_holds": 34,
-    "retained_index_holds": 47,
-    "tokens": 55000,
-    "token_accounting": "Conservative estimate charged to monthly budget; exact session token count unavailable.",
-    "needs_human": "octoru-pricing-pilot-crm-staging-verification"
+    "at": "2026-12-04",
+    "status": "verified local build on feat/provider-profiles-and-working-forms; not merged, not deployed",
+    "reason": "operator-requested strategy review + provider-first build (seo/GROWTH_PLAN_v4.md)",
+    "treatment_pages": 578,
+    "provider_profiles": 270,
+    "provider_profiles_indexable": 260,
+    "sitemap_urls": 1059,
+    "verify_build": "PASS",
+    "tokens": 400000,
+    "token_accounting": "Conservative estimate; exact session token count unavailable.",
+    "needs_human": "v4-provider-first-2026-12-04"
   },
   "2026-08": {
     "tokens": 0,
@@ -32,9 +29,9 @@
     "pages_built": 978
   },
   "2026-12": {
-    "tokens": 120000,
-    "runs": 1,
-    "pages_built": 578,
+    "tokens": 520000,
+    "runs": 2,
+    "pages_built": 849,
     "token_accounting": "Conservative estimate; exact session token count unavailable."
   }
 }

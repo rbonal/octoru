@@ -190,7 +190,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Peace Love Med Spa</div>
+        <div class="name"><a href="/providers/peace-love-med-spa-boca-raton/">Peace Love Med Spa</a></div>
         <div class="meta">Boca Raton</div>
         <div class="meta">151 SE Mizner Blvd #16a, Boca Raton, FL 33432</div>
         <div class="stats">
@@ -205,18 +205,18 @@
         </div>
       </div>
       <div class="actions">
-
+        
         <a class="btn primary" href="tel:+15614624234">Call to book</a>
         <a class="btn" href="tel:+15614624234">Call</a>
-
+        
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Peace%20Love%20Med%20Spa%20151%20SE%20Mizner%20Blvd%20%2316a%2C%20Boca%20Raton%2C%20FL%2033432" target="_blank" rel="noopener nofollow">View on Google</a>
       </div>
     </article>
     <article class="clinic">
       <div>
-
-
-        <div class="name">4Ever Young Med Spa &amp; Wellness Center (Boca Raton)</div>
+        
+        
+        <div class="name"><a href="/providers/4ever-young-boca-raton/">4Ever Young Med Spa &amp; Wellness Center (Boca Raton)</a></div>
         <div class="meta">Boca Raton</div>
         <div class="meta">5458 Town Center Rd Ste 21, Boca Raton, FL 33486</div>
         <div class="stats">
@@ -242,7 +242,7 @@
       <div>
         
         
-        <div class="name">The Herschthal Practice</div>
+        <div class="name"><a href="/providers/the-herschthal-practice-boca-raton/">The Herschthal Practice</a></div>
         <div class="meta">Boca Raton</div>
         <div class="meta">7280 W Palmetto Park Rd #210, Boca Raton, FL 33433</div>
         <div class="stats">
@@ -268,7 +268,7 @@
       <div>
         
         
-        <div class="name">Icon MD Medical Spa + Laser Center (Boca Raton)</div>
+        <div class="name"><a href="/providers/icon-md-boca-raton/">Icon MD Medical Spa + Laser Center (Boca Raton)</a></div>
         <div class="meta">Boca Raton</div>
         <div class="meta">21200 St Andrews Blvd Ste 6, Boca Raton, FL 33433</div>
         <div class="stats">
@@ -353,28 +353,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Boca Raton provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="boca-raton/hydrafacial" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>HydraFacial</option></select>
+      <select id="lf-treatment" name="treatment"><option>HydraFacial</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -382,9 +385,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "https://formspree.io/f/mvkrplpl";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

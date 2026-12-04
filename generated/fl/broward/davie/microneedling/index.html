@@ -175,7 +175,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Icon MD Medical Spa &amp; Laser Center</div>
+        <div class="name"><a href="/providers/icon-md-medical-spa-laser-center/">Icon MD Medical Spa &amp; Laser Center</a></div>
         <div class="meta">Davie</div>
         <div class="meta">1849 S University Dr, Davie, FL 33324</div>
         <div class="stats">
@@ -201,7 +201,7 @@
       <div>
         
         
-        <div class="name">Dives Med Spa</div>
+        <div class="name"><a href="/providers/dives-med-spa/">Dives Med Spa</a></div>
         <div class="meta">Davie</div>
         <div class="meta">6370 Griffin Rd, C104, Davie, FL 33314</div>
         <div class="stats">
@@ -227,7 +227,7 @@
       <div>
         
         
-        <div class="name">Elixir Aesthetics &amp; Wellness</div>
+        <div class="name"><a href="/providers/elixir-aesthetics-wellness-davie/">Elixir Aesthetics &amp; Wellness</a></div>
         <div class="meta">Davie</div>
         <div class="meta">5810 S University Dr Suite 126, Davie, FL 33328</div>
         <div class="stats">
@@ -319,28 +319,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Davie provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="davie/microneedling" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Microneedling</option></select>
+      <select id="lf-treatment" name="treatment"><option>Microneedling</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -348,9 +351,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "https://formspree.io/f/mvkrplpl";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

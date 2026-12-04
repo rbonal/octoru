@@ -109,6 +109,22 @@
     </div>
   </section>
 
+  <!-- ===== TIERS (data/monetization_policy.json) ===== -->
+  {%- if tiers %}
+  <section style="padding:40px 0;border-bottom:1px solid var(--line)" id="pricing">
+    <div class="label blue" style="margin-bottom:20px">Plans</div>
+    <div class="adv-grid">
+      {%- for t in tiers %}
+      <div class="adv-card">
+        <h3>{{ t.name }}</h3>
+        <p><strong style="font-size:20px">{{ t.price }}</strong>{% if t.billing %}<br><span style="font-size:13px;color:var(--mute)">{{ t.billing }}</span>{% endif %}</p>
+        <ul style="padding-inline-start:1.1rem;margin-top:10px">{% for b in t.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin-top:16px">Flat fees only. Octoru never charges per patient, inquiry or lead, and paid placement never changes the review-based ranking of unpaid listings.</p>
+  </section>
+  {%- endif %}
   <!-- ===== WHAT YOU GET ===== -->
   <section style="padding:40px 0;border-bottom:1px solid var(--line)">
     <div class="label blue" style="margin-bottom:20px">What's included</div>
@@ -167,7 +183,7 @@
       Only {{ slot_cap }} featured slots per city page. Popular cities fill quickly.
     </div>
 
-    <form id="adv-form" novalidate data-crm-flag="campaigns_prospect" data-route="{{ crm_pipeline }}" style="margin-top:20px">
+    <form id="adv-form" class="octoru-form" data-form="advertise-interest" novalidate data-crm-flag="campaigns_prospect" data-route="{{ crm_pipeline }}" style="margin-top:20px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">
         <div class="field">
           <label for="af-clinic">Clinic name</label>
@@ -199,7 +215,7 @@
         <label for="af-consent">I am authorised to represent this clinic and consent to being contacted about placement availability. I have read the <a href="/privacy">privacy policy</a>.</label>
       </div>
       <button class="btn primary submit" type="submit" style="font-size:16px;padding:14px 28px;border-radius:8px">Check availability &#x2192;</button>
-      <p id="adv-status" class="sub" style="display:none;margin-top:14px"></p>
+      <p id="adv-status" class="sub form-status" style="display:none;margin-top:14px" role="status"></p>
     </form>
   </section>
 
@@ -223,20 +239,8 @@
   </div>
 </footer>
 
-<script>
-  var form = document.getElementById('adv-form');
-  var status = document.getElementById('adv-status');
-  if (form) {
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // Intake only: deploy-time integration POSTs to CRM pipeline ({{ crm_pipeline }})
-      // with campaigns_prospect=true. Checkout via Bonalta Payments hosted (gated).
-      status.style.display = 'block';
-      status.textContent = 'Thanks - we will check availability for your city and treatments and get back to you within one business day.';
-      form.querySelector('.submit').disabled = true;
-    });
-  }
-</script>
+<script>window.OCTORU_LEAD_ENDPOINT = {{ lead_endpoint | tojson }};</script>
+<script src="/assets/forms.js" defer></script>
 
 </body>
 </html>

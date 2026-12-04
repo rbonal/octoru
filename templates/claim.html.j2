@@ -58,10 +58,10 @@
     <h2>Your listing details</h2>
     <p class="sub">Tell us what to add or correct — pricing, hours, treatments, contact info, anything.</p>
 
-    <form id="claim-form" data-route="{{ lead_routing_target }}" novalidate>
+    <form id="claim-form" class="octoru-form" data-form="listing-claim" data-route="{{ lead_routing_target }}" novalidate>
       <div class="field">
         <label for="cf-clinic">Clinic name</label>
-        <input id="cf-clinic" name="clinic" type="text" autocomplete="organization">
+        <input id="cf-clinic" name="clinic" type="text" autocomplete="organization" required>
       </div>
       <div class="field">
         <label for="cf-role">Your role</label>
@@ -76,7 +76,7 @@
       </div>
       <div class="field">
         <label for="cf-email">Work email</label>
-        <input id="cf-email" name="email" type="email" autocomplete="email">
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
       </div>
       <div class="field">
         <label for="cf-phone">Phone</label>
@@ -98,7 +98,7 @@
           verify this submission. I've read the <a href="/privacy">privacy policy</a>.</label>
       </div>
       <button class="btn primary submit" type="submit">Submit for verification</button>
-      <p class="sub" id="claim-status" style="margin-top:14px;display:none;"></p>
+      <p class="sub form-status" id="claim-status" style="margin-top:14px;display:none;" role="status"></p>
     </form>
   </section>
 </main>
@@ -111,24 +111,8 @@
   </div>
 </footer>
 
-<script>
-  // Prefill clinic/name from the listing link (?clinic=&name=). UI only.
-  (function () {
-    var q = new URLSearchParams(location.search);
-    if (q.get('name')) { var c = document.getElementById('cf-clinic'); if (c && !c.value) c.value = q.get('name'); }
-    var form = document.getElementById('claim-form');
-    var status = document.getElementById('claim-status');
-    if (!form) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      // Intake only: the builder does not transmit anything. A deploy-time integration
-      // POSTs this to CRM ({{ lead_routing_target }}) for human verification.
-      status.style.display = 'block';
-      status.textContent = 'Thanks — your submission is queued for verification. Our team will review before anything changes.';
-      form.querySelector('.submit').disabled = true;
-    });
-  })();
-</script>
+<script>window.OCTORU_LEAD_ENDPOINT = {{ lead_endpoint | tojson }};</script>
+<script src="/assets/forms.js" defer></script>
 
 </body>
 </html>

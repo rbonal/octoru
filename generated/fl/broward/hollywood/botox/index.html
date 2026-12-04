@@ -141,7 +141,7 @@
     <span class="label blue">Botox</span>
     <h1>Botox in Hollywood, FL</h1>
     <p class="lead">Compare 2 verified Botox providers in Hollywood. Each listing below shows the clinic&#39;s address, phone, treatments, and verified Google rating so you can compare before booking a consultation. Hollywood, Florida has a long oceanfront boardwalk, a vibrant downtown, and a mix of long-time residents and seasonal visitors — larger and more cosmopolitan than visitors often expect.</p>
-    <div class="updated label">Updated 2026-11-14 · ratings via Google</div>
+    <div class="updated label">Updated 2026-12-04 · ratings via Google</div>
   </section><section class="costblock">
     <div class="cost-observed">
       <span class="label">Local pricing</span>
@@ -166,7 +166,7 @@
       <div>
         <span class="top-tag">★ Top rated</span>
         
-        <div class="name">Hollywood Laser Med Spa</div>
+        <div class="name"><a href="/providers/hollywood-laser-med-spa/">Hollywood Laser Med Spa</a></div>
         <div class="meta">Hollywood</div>
         <div class="meta">3325 Hollywood Blvd, Ste 300, Hollywood, FL 33021</div>
         <div class="stats">
@@ -192,7 +192,7 @@
       <div>
         
         
-        <div class="name">Kalos Facial Plastic Surgery</div>
+        <div class="name"><a href="/providers/kalos-facial-plastic-surgery/">Kalos Facial Plastic Surgery</a></div>
         <div class="meta">Hollywood</div>
         <div class="meta">3850 Hollywood Blvd, Suite 303, Hollywood, FL 33021</div>
         <div class="stats">
@@ -288,28 +288,31 @@
   <section class="lead-form" id="quote">
     <h2>Request a quote through Octoru</h2>
     <p class="sub">This is a free inquiry — we'll forward your message to a matching Hollywood provider at no charge to you or them.</p>
+    <form class="octoru-form" data-form="patient-inquiry" data-route="crm:octoru-patient-inquiries" data-context="hollywood/botox" novalidate>
     <div class="field">
       <label for="lf-name">Name</label>
-      <input id="lf-name" type="text" autocomplete="name">
+      <input id="lf-name" name="name" type="text" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="lf-phone">Phone</label>
-      <input id="lf-phone" type="tel" autocomplete="tel">
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel">
     </div>
     <div class="field">
       <label for="lf-email">Email</label>
-      <input id="lf-email" type="email" autocomplete="email">
+      <input id="lf-email" name="email" type="email" autocomplete="email" required>
     </div>
     <div class="field">
       <label for="lf-treatment">Treatment</label>
-      <select id="lf-treatment"><option>Botox</option></select>
+      <select id="lf-treatment" name="treatment"><option>Botox</option></select>
     </div>
     <div class="consent">
-      <input id="lf-consent" type="checkbox">
+      <input id="lf-consent" name="consent" type="checkbox" required>
       <label for="lf-consent">I consent to being contacted about my inquiry and have read the
         <a href="/privacy">privacy policy</a>. My information is used only to connect me with a provider.</label>
     </div>
-    <button class="btn primary submit">Send inquiry (free)</button>
+    <button class="btn primary submit" type="submit">Send inquiry (free)</button>
+    <p class="sub form-status" style="margin-top:14px;display:none" role="status"></p>
+    </form>
   </section>
 </main>
 
@@ -317,9 +320,10 @@
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
     <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
-    <div class="label" style="margin-top:10px;">Last updated 2026-11-14</div>
+    <div class="label" style="margin-top:10px;">Last updated 2026-12-04</div>
   </div>
 </footer>
-
+<script>window.OCTORU_LEAD_ENDPOINT = "https://formspree.io/f/mvkrplpl";</script>
+<script src="/assets/forms.js" defer></script>
 </body>
 </html>

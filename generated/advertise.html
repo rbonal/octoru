@@ -59,12 +59,12 @@
 
     <!-- Price anchor: kills the #1 friction point -->
     <div class="price-anchor" style="margin-top:28px">
-      <span class="price-n">from $299 / month</span>
+      <span class="price-n">from $49 / month</span>
       <span class="price-note">flat rate &middot; cancel anytime, no contract &middot; no per-lead charges</span>
     </div>
 
     <!-- Social proof bar -->
-    <div class="proof-bar" style="margin-top:20px"><span>234 verified providers</span><span>510 listing pages</span><span>4.8 avg Google rating</span>
+    <div class="proof-bar" style="margin-top:20px"><span>297 verified providers</span><span>578 listing pages</span><span>4.8 avg Google rating</span>
       <span>3 featured slots max per page</span>
     </div>
 
@@ -106,6 +106,28 @@
     </div>
   </section>
 
+  <!-- ===== TIERS (data/monetization_policy.json) ===== -->
+  <section style="padding:40px 0;border-bottom:1px solid var(--line)" id="pricing">
+    <div class="label blue" style="margin-bottom:20px">Plans</div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <h3>Claimed</h3>
+        <p><strong style="font-size:20px">Free</strong></p>
+        <ul style="padding-inline-start:1.1rem;margin-top:10px"><li>Correct your details, treatments and hours</li><li>Add your published prices and booking link</li><li>Listed-on-Octoru badge for your website</li></ul>
+      </div>
+      <div class="adv-card">
+        <h3>Verified profile</h3>
+        <p><strong style="font-size:20px">$49 / month</strong><br><span style="font-size:13px;color:var(--mute)">or $490 / year · first 25 clinics: $29 / month, locked for 12 months</span></p>
+        <ul style="padding-inline-start:1.1rem;margin-top:10px"><li>Verified mark on your profile</li><li>No other providers shown on your profile page</li><li>Booking button shown first</li><li>Details re-checked every quarter</li></ul>
+      </div>
+      <div class="adv-card">
+        <h3>City sponsor</h3>
+        <p><strong style="font-size:20px">$299 / month</strong><br><span style="font-size:13px;color:var(--mute)">3 per city · offered only in cities with 300+ monthly search clicks</span></p>
+        <ul style="padding-inline-start:1.1rem;margin-top:10px"><li>Everything in Verified</li><li>Pinned and labeled Featured on every treatment page in your city</li><li>Pinned on the city directory page</li></ul>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin-top:16px">Flat fees only. Octoru never charges per patient, inquiry or lead, and paid placement never changes the review-based ranking of unpaid listings.</p>
+  </section>
   <!-- ===== WHAT YOU GET ===== -->
   <section style="padding:40px 0;border-bottom:1px solid var(--line)">
     <div class="label blue" style="margin-bottom:20px">What's included</div>
@@ -164,7 +186,7 @@
       Only 3 featured slots per city page. Popular cities fill quickly.
     </div>
 
-    <form id="adv-form" novalidate data-crm-flag="campaigns_prospect" data-route="bonalta-campaigns-prospect" style="margin-top:20px">
+    <form id="adv-form" class="octoru-form" data-form="advertise-interest" novalidate data-crm-flag="campaigns_prospect" data-route="bonalta-campaigns-prospect" style="margin-top:20px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px">
         <div class="field">
           <label for="af-clinic">Clinic name</label>
@@ -196,7 +218,7 @@
         <label for="af-consent">I am authorised to represent this clinic and consent to being contacted about placement availability. I have read the <a href="/privacy">privacy policy</a>.</label>
       </div>
       <button class="btn primary submit" type="submit" style="font-size:16px;padding:14px 28px;border-radius:8px">Check availability &#x2192;</button>
-      <p id="adv-status" class="sub" style="display:none;margin-top:14px"></p>
+      <p id="adv-status" class="sub form-status" style="display:none;margin-top:14px" role="status"></p>
     </form>
   </section>
 
@@ -208,7 +230,7 @@
       <div class="disc">
         <span class="brand" style="font-size:16px">Octoru</span><br>
         Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via Google Places API.
-        <div class="label" style="margin-top:12px">Updated 2026-08-30</div>
+        <div class="label" style="margin-top:12px">Updated 2026-12-04</div>
       </div>
       <div class="links">
         <a href="/">Directory</a>
@@ -220,20 +242,8 @@
   </div>
 </footer>
 
-<script>
-  var form = document.getElementById('adv-form');
-  var status = document.getElementById('adv-status');
-  if (form) {
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // Intake only: deploy-time integration POSTs to CRM pipeline (bonalta-campaigns-prospect)
-      // with campaigns_prospect=true. Checkout via Bonalta Payments hosted (gated).
-      status.style.display = 'block';
-      status.textContent = 'Thanks - we will check availability for your city and treatments and get back to you within one business day.';
-      form.querySelector('.submit').disabled = true;
-    });
-  }
-</script>
+<script>window.OCTORU_LEAD_ENDPOINT = "https://formspree.io/f/mvkrplpl";</script>
+<script src="/assets/forms.js" defer></script>
 
 </body>
 </html>

@@ -1,35 +1,71 @@
 {
   "_comment": "OPERATOR-OWNED. Documents Octoru's revenue model and patient-contact policy. Builder reads this for context; never edits it.",
-
   "revenue_model": "flat_placement_only",
   "_revenue_note": "Revenue is earned exclusively from FLAT ADVERTISING PLACEMENT subscriptions sold to clinics. Octoru never charges, meters, or receives any per-patient, per-inquiry, or per-lead fee. Per-patient referral fees raise Florida Patient Brokering Act / anti-kickback concerns; flat advertising placement does not.",
-
   "contact_form_policy": "free",
   "_contact_note": "The 'Get a quote' / inquiry affordance is a FREE feature for patients and clinics. Patient inquiries are forwarded directly to the clinic (via booking_url, phone, or free CRM forwarding). Octoru does not sell, meter, or monetize individual inquiries. No billable lead ledger exists.",
-
   "inquiry_routing": "direct_to_clinic",
   "_routing_note": "Routing order: (1) booking_url if present, (2) phone, (3) free inquiry form forwarded to clinic. Never to a lead-billing intermediary.",
-
   "placement_subscription": {
     "model": "flat_monthly_subscription",
     "checkout": "payments_hosted",
     "_checkout_note": "Checkout is hosted by Bonalta Payments (external, gated). No payment card data is collected on or processed by Octoru pages.",
-    "benefits": ["featured listing pinned to top of page", "Featured label displayed", "rel=sponsored on paid outbound links"],
+    "benefits": [
+      "featured listing pinned to top of page",
+      "Featured label displayed",
+      "rel=sponsored on paid outbound links"
+    ],
     "slot_cap_per_page": 3,
     "_slot_cap_note": "Maximum featured listings per page. Prevents pages going all-paid. Operator-configurable in config/thresholds.json completeness.max_featured_per_page.",
-    "price_display": "from $299 / month",
-    "_price_note": "OPERATOR-OWNED. Set this to the real price before launch. Shown on advertise.html to reduce friction. Cancel anytime.",
-    "price_cancel": "cancel anytime, no contract"
+    "price_display": "from $49 / month",
+    "_price_note": "Set 2026-12-04 by the builder at the operator's explicit request ('Decide the tier prices for me'). Operator may change at any time. All tiers are flat fees; none depends on patient, inquiry or lead counts.",
+    "price_cancel": "cancel anytime, no contract",
+    "tiers": [
+      {
+        "id": "claimed",
+        "name": "Claimed",
+        "price": "Free",
+        "billing": "",
+        "benefits": [
+          "Correct your details, treatments and hours",
+          "Add your published prices and booking link",
+          "Listed-on-Octoru badge for your website"
+        ]
+      },
+      {
+        "id": "verified",
+        "name": "Verified profile",
+        "price": "$49 / month",
+        "billing": "or $490 / year · first 25 clinics: $29 / month, locked for 12 months",
+        "benefits": [
+          "Verified mark on your profile",
+          "No other providers shown on your profile page",
+          "Booking button shown first",
+          "Details re-checked every quarter"
+        ]
+      },
+      {
+        "id": "city-sponsor",
+        "name": "City sponsor",
+        "price": "$299 / month",
+        "billing": "3 per city · offered only in cities with 300+ monthly search clicks",
+        "benefits": [
+          "Everything in Verified",
+          "Pinned and labeled Featured on every treatment page in your city",
+          "Pinned on the city directory page"
+        ]
+      }
+    ]
   },
-
   "campaigns_upsell": {
     "trigger": "placement_purchase",
     "_trigger_note": "When a clinic buys placement, flag campaigns_prospect=true and route to the Bonalta Campaigns CRM pipeline. NOT triggered by lead count.",
     "crm_flag": "campaigns_prospect",
     "crm_pipeline": "bonalta-campaigns-prospect"
   },
-
   "evaluator_signals": {
     "_note": "The evaluator's 'qualified_leads_month' and 'lead_to_consult_rate' are PERFORMANCE SIGNALS only — they measure whether the directory is generating value that justifies build spend. They do NOT represent billable amounts or a per-lead revenue mechanism."
-  }
+  },
+  "lead_endpoint": "https://formspree.io/f/mvkrplpl",
+  "_lead_endpoint_note": "Set 2026-12-04 at the operator's direction: Formspree form 'Octoru inquiries' in the operator's own account, delivering to the operator's email. Form-to-email only; no CRM. The OCTORU_LEAD_ENDPOINT build variable overrides this if set. The URL is public by design (it appears in page source)."
 }
