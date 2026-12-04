@@ -1,0 +1,42 @@
+# Disavow file for octoru.com - generated 2026-12-04
+# Source: DataForSEO backlinks_referring_domains (35 referring main domains, all reviewed).
+# 32 of 35 domains host identical "/all/NNNN/N.html" PBN-advertisement pages
+# ("Boost your Google rankings with Premium PBN & Link Building", ~3,000 outbound links each).
+# The other 3 (seolinkagency.shop, seonix.agency, rank-seo-now.shop) are SEO-service spam pages (nofollow, 2,000-5,000 outbound links).
+# Note: none of these were built by Octoru; Google usually ignores such links. Upload only if a manual action
+# or a clear ranking problem appears - this file is a precaution.
+domain:teaserspublichouse.com
+domain:merrigoldfinance.com
+domain:lorentius.com
+domain:topentreno.com
+domain:websquemolan.com
+domain:seolinkagency.shop
+domain:dbike-us.com
+domain:bureatag.com
+domain:thcradar.com
+domain:seonix.agency
+domain:rank-seo-now.shop
+domain:kernelpanicpodcast.com
+domain:sahammurah.com
+domain:onvaxs.com
+domain:cvillico.com
+domain:dupurgeniefr.com
+domain:mediaboooster.com
+domain:techbumppy.com
+domain:forbesstories.com
+domain:cmocheatsheets.com
+domain:fashionclothingnews.com
+domain:clifflisting.com
+domain:archive-hu.com
+domain:bestnz-poker-casinoslot.com
+domain:uncledspizza.com
+domain:thedocmag.com
+domain:quotesblom.com
+domain:theforbestimes.com
+domain:ufabettererm4.com
+domain:betwinnermirror.com
+domain:betulcrime.com
+domain:homesforsaleoldgreenwichct.com
+domain:ggmap.us.com
+domain:plumeriamarketing.com
+domain:m98ufa.com
