@@ -1,0 +1,339 @@
+[
+ {
+  "slug": "beautyland-plastic-surgery-coral-way-miami",
+  "name": "Beautyland Plastic Surgery",
+  "category": "plastic-surgery",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "address": "1790 SW 27th Ave, Miami, FL 33145",
+  "phone": "+13053302434",
+  "website": "https://beautylandplasticsurgery.com/",
+  "treatments": [
+   "bbl",
+   "tummy-tuck",
+   "liposuction",
+   "mommy-makeover",
+   "breast-augmentation",
+   "facelift",
+   "rhinoplasty"
+  ],
+  "rating": 4.6,
+  "review_count": 512,
+  "rating_source": "google_places_api",
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJiRyK1Ba32YgRKe0v97lYitE)",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "sources": [
+   "https://beautylandplasticsurgery.com/",
+   "https://beautylandplasticsurgery.com/procedure/brazilian-butt-lift/",
+   "https://beautylandplasticsurgery.com/procedure/silicone-breast-augmentation/",
+   "https://beautylandplasticsurgery.com/face-and-neck-procedures/rhinoplasty/"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 against the clinic's own site (text-only fetch): homepage procedure menu (Tummy Tuck, Liposuction, Brazilian Butt Lift, Mommy Makeover, Breast Augmentation, Facelift, Rhinoplasty) and dedicated /procedure/brazilian-butt-lift/ page describing surgical fat-transfer BBL (3-4 h, general anesthesia). Coral Way area; address geocoded to Miami city (US Census geocoder, Incorporated Places). No published procedure prices (financing 'from $40 a week' only, not recorded). Rating/address/phone from DataForSEO Business Listings API; no review text used."
+ },
+ {
+  "slug": "flow-plastic-surgery-coral-way-miami",
+  "name": "Flow Plastic Surgery",
+  "category": "plastic-surgery",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "address": "1800 SW 27th Ave 3rd Floor, Miami, FL 33145",
+  "phone": "+13055632078",
+  "website": "https://flowplasticsurgery.com/",
+  "treatments": [
+   "bbl",
+   "tummy-tuck",
+   "liposuction",
+   "mommy-makeover",
+   "breast-augmentation",
+   "facelift",
+   "rhinoplasty"
+  ],
+  "rating": 4.9,
+  "review_count": 133,
+  "rating_source": "google_places_api",
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJr4a0ojy32YgRa29YstLMpIw)",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "sources": [
+   "https://flowplasticsurgery.com/",
+   "https://flowplasticsurgery.com/body-procedures/bbl/",
+   "https://flowplasticsurgery.com/body-procedures/tummy-tuck/"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 against the clinic's own site (text-only fetch): procedures menu (BBL, Liposuction, Tummy Tuck, Mommy Makeover, Breast Augmentation with implants/fat transfer, Facelift, Rhinoplasty) and /body-procedures/bbl/ page describing surgical fat-transfer BBL (BBL Revision also offered, not separately tagged). Address 1800 SW 27th Ave geocoded to Miami city (US Census geocoder). Prices NOT recorded: site shows struck-through 'Starting at $4500' with discounted '$3500' (BBL) and '$8500'/'$5999' (mommy makeover) - sale vs regular price ambiguous, so omitted. Rating/address/phone from DataForSEO Business Listings API; no review text used."
+ },
+ {
+  "slug": "prestige-plastic-surgery-coral-way-miami",
+  "name": "Prestige Plastic Surgery of Miami",
+  "category": "plastic-surgery",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "address": "3400 Coral Way Ste 700, Miami, FL 33145",
+  "phone": "+13053570157",
+  "website": "https://prestigeplasticsurgery.com/",
+  "treatments": [
+   "bbl",
+   "tummy-tuck",
+   "liposuction",
+   "mommy-makeover",
+   "breast-augmentation"
+  ],
+  "rating": 4.5,
+  "review_count": 251,
+  "rating_source": "google_places_api",
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJK9UJ_-O32YgROoR8iwLWZxs)",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "sources": [
+   "https://prestigeplasticsurgery.com/",
+   "https://prestigeplasticsurgery.com/procedures/brazilian-butt-lift/",
+   "https://prestigeplasticsurgery.com/procedures/abdominoplasty/",
+   "https://prestigeplasticsurgery.com/procedures/mommy-makeover/",
+   "https://prestigeplasticsurgery.com/procedures/breast-augmentation/"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 against the clinic's own site (text-only fetch): procedures menu (Breast Augmentation, BBL, Liposuction, Tummy Tuck, Mini Tummy Tuck, Mommy Makeover) and /procedures/brazilian-butt-lift/ page (outpatient fat-transfer BBL by board-certified surgeons). Site footer confirms 3400 Coral Way Suite 700, Miami, FL 33145; 3400 SW 22nd St (Coral Way) geocoded to Miami city (US Census geocoder), well east of the Coral Gables line at SW 37th Ave. No published prices. Rating/address/phone from DataForSEO Business Listings API; no review text used."
+ },
+ {
+  "slug": "spectrum-aesthetics-flagami-miami",
+  "name": "Spectrum Aesthetics",
+  "category": "plastic-surgery",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "address": "51 SW 42nd Ave, Miami, FL 33134",
+  "phone": "+13055140318",
+  "website": "https://spectrum-aesthetics.com/",
+  "treatments": [
+   "bbl",
+   "tummy-tuck",
+   "liposuction",
+   "mommy-makeover",
+   "breast-augmentation",
+   "facelift",
+   "rhinoplasty",
+   "botox"
+  ],
+  "rating": 4.6,
+  "review_count": 3482,
+  "rating_source": "google_places_api",
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJGypxUHC32YgRZ7zYWFkx6Ds)",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "sources": [
+   "https://spectrum-aesthetics.com/",
+   "https://spectrum-aesthetics.com/brazilian-butt-lift/",
+   "https://spectrum-aesthetics.com/botox/",
+   "https://spectrum-aesthetics.com/face-lift/",
+   "https://spectrum-aesthetics.com/nose-surgery/",
+   "https://spectrum-aesthetics.com/specials/"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 against the clinic's own site (text-only fetch): procedures menu and pages for Brazilian Butt Lift (surgical fat transfer), Liposuction/Lipo 360, Tummy Tuck, Mommy Makeover, Breast Augmentation, Face Lift, Nose Surgery (rhinoplasty), Botox/Dysport. Flagami, north of SW 8th St; address geocoded to Miami city (US Census geocoder). Prices: Botox standard $13/unit and facelift $4,900 all-inclusive starting price recorded; BBL $3,900 NOT recorded (labelled 'BBL special starting price' / 'Surgery this month' on /specials/), Botox $8/Dysport $3 promo rates NOT recorded, rhinoplasty NOT recorded (page gives conflicting $3,500/$4,900/$6,500 figures plus a month-end 'Summer Special'). A separate lower-rated listing 'Spectrum HRT' (same address/phone, 3.7/177) exists; the main Spectrum Aesthetics listing was used. Rating/address/phone from DataForSEO Business Listings API; no review text used.",
+  "starting_prices_usd": {
+   "botox": 13,
+   "facelift": 4900
+  },
+  "price_meta": {
+   "botox": {
+    "basis": "per unit, Botox standard rate (promotional $8/additional-unit and Dysport $3/unit promo rates excluded)",
+    "source_url": "https://spectrum-aesthetics.com/botox/",
+    "quote": "standard pricing is $13 per unit for Botox and $9 per unit for Dysport",
+    "checked": "2026-12-04"
+   },
+   "facelift": {
+    "basis": "starting price, all-inclusive package (surgeon fee, anesthesia, accredited facility)",
+    "source_url": "https://spectrum-aesthetics.com/face-lift/",
+    "quote": "Facelifts at Spectrum Aesthetics start at $4,900 all-inclusive",
+    "checked": "2026-12-04"
+   }
+  }
+ },
+ {
+  "slug": "icon-cosmetic-center-flagami-miami",
+  "name": "Icon Cosmetic Center (Miami)",
+  "category": "plastic-surgery",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "address": "815 NW 57th Ave Ste 300-A, Miami, FL 33126",
+  "phone": "+17862337080",
+  "website": "https://iconcosmeticcenter.com/",
+  "treatments": [
+   "bbl",
+   "tummy-tuck",
+   "liposuction",
+   "mommy-makeover",
+   "breast-augmentation",
+   "facelift",
+   "rhinoplasty"
+  ],
+  "rating": 4.7,
+  "review_count": 1128,
+  "rating_source": "google_places_api",
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJHaogwjm52YgRGUdvFywN7SQ)",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "sources": [
+   "https://iconcosmeticcenter.com/",
+   "https://iconcosmeticcenter.com/brazilian-butt-lift-miami",
+   "https://iconcosmeticcenter.com/rhinoplasty-miami",
+   "https://iconcosmeticcenter.com/facelift-miami",
+   "https://iconcosmeticcenter.com/specials"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 against the clinic's own site (text-only fetch): procedure menu (Brazilian Butt Lift, Tummy Tuck, Liposuction/360 Lipo, Mommy Makeover, Breast Augmentation, Facelift, Rhinoplasty) and /brazilian-butt-lift-miami page (surgical fat-grafting BBL by board-certified plastic surgeons). Site lists two locations - ICON MIAMI 815 NW 57th Ave Ste 300-A (this record) and ICON DORAL 8301 NW 12th St (not this record). 815 NW 57th Ave geocoded to Miami city (US Census geocoder; 5800 NW 7th St west of 57th Ave also Miami city, so Red Road is not the city line here). Prices recorded as low end of the clinic's published regular cost range; 'Special Price this Week' and 'Limited Time' specials NOT recorded; facelift not recorded (title 'From $3800 (Neck Lift)' refers to neck lift; published facelift range $10,000-$20,000 omitted to avoid ambiguity). Rating/address/phone from DataForSEO Business Listings API; no review text used.",
+  "starting_prices_usd": {
+   "bbl": 4000,
+   "rhinoplasty": 4000
+  },
+  "price_meta": {
+   "bbl": {
+    "basis": "low end of published regular cost range ($4,000-$10,000); weekly/limited-time specials excluded",
+    "source_url": "https://iconcosmeticcenter.com/brazilian-butt-lift-miami",
+    "quote": "The cost of a Brazilian butt lift in Miami at Icon Cosmetic Center ranges between $4,000 to $10,000USD.",
+    "checked": "2026-12-04"
+   },
+   "rhinoplasty": {
+    "basis": "low end of published average cost range ($4,000-$8,000)",
+    "source_url": "https://iconcosmeticcenter.com/rhinoplasty-miami",
+    "quote": "The average cost of a nose job (rhinoplasty) at our aesthetic center in Miami falls between $4,000 to $8,000 USD",
+    "checked": "2026-12-04"
+   }
+  }
+ },
+ {
+  "slug": "touch-laser-medical-spa-miami",
+  "name": "Touch Laser Medical Spa",
+  "category": "med-spa",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "rating_source": "google_places_api",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "address": "4600 NE 2nd Ave #7, Miami, FL 33137",
+  "phone": "+17867694706",
+  "website": "https://www.touchlms.com/",
+  "treatments": [
+   "laser-hair-removal",
+   "hydrafacial",
+   "chemical-peel",
+   "botox",
+   "lip-filler"
+  ],
+  "rating": 4.6,
+  "review_count": 76,
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJoY4uObWx2YgR2ewCSV_iDZQ)",
+  "sources": [
+   "https://www.touchlms.com/",
+   "https://touchlms.com/pages/laser-hair-removal-miami",
+   "https://touchlms.com/pages/facials-miami",
+   "https://touchlms.com/pages/inyectables",
+   "https://touchlms.com/pages/contact"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 on the clinic's own site (text-only fetch): /pages/laser-hair-removal-miami (Candela GentleMax Pro laser hair removal, per-area pricing; FAQ names this location as 'Miami Design District (4600 NE 2nd Ave)'); /pages/facials-miami (HydraFacial MD Signature/Deluxe/Platinum, Chemical Peels light/medium/deep); /pages/inyectables (toxins: Botox, Dysport, Daxxify; fillers with areas incl. 'labios'); homepage footer 'Serving Laser Hair Removal, HydraFacial, lip fillers, facial balancing, botox'. Contact page phone 786-769-4706 matches listing. Address is NE 46th St corridor (Buena Vista/Little Haiti edge), City of Miami, north of 36th St and outside the Midtown district. A second Google listing for Touch Laser at 7011 Biscayne Blvd is closed_forever and was not used; the brand's other open location is in Doral (not this record). HydraFacial and Botox prices on site are internally inconsistent (card price vs 'From' price) so were NOT recorded. Rating/address/phone from DataForSEO Business Listings API (current_status open); no review text used.",
+  "starting_prices_usd": {
+   "laser-hair-removal": 55
+  },
+  "price_meta": {
+   "laser-hair-removal": {
+    "basis": "per session, upper lip (smallest listed area); other listed areas e.g. Underarms $60/session, Brazilian $90/session; memberships excluded",
+    "source_url": "https://touchlms.com/pages/laser-hair-removal-miami",
+    "quote": "Upper Lip $55/session",
+    "checked": "2026-12-04"
+   }
+  }
+ },
+ {
+  "slug": "white-coat-beauty-miami",
+  "name": "White Coat Beauty",
+  "category": "med-spa",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "rating_source": "google_places_api",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "address": "1440 NW N River Dr Ste 198, Miami, FL 33125",
+  "phone": "+17867675757",
+  "website": "https://www.whitecoatbeauty.com/",
+  "treatments": [
+   "laser-hair-removal",
+   "lip-filler",
+   "microneedling",
+   "hydrafacial",
+   "chemical-peel"
+  ],
+  "rating": 5.0,
+  "review_count": 246,
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJLfyJnvSkBywR_bjrYjuMyIo)",
+  "rating_flag": "perfect-at-volume (5.0 at n=246 >= 4.95 & n>=100) - flagged per integrity rule, rating left exactly as returned by the API.",
+  "sources": [
+   "https://www.whitecoatbeauty.com/",
+   "https://www.whitecoatbeauty.com/treatments",
+   "https://www.whitecoatbeauty.com/laser-skin-treatments-miami"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 on the clinic's own site (text-only fetch): /treatments lists 'Diode Laser Hair Reduction' among its lasers, 'Lip Filler', 'Microneedling' (incl. RF and SkinStylus), 'Signature Hydrafacial', 'corrective chemical peels' and 'VI Peels'; /laser-skin-treatments-miami lists 'Laser Hair Reduction'. Neuromodulators are offered but the site names no Botox brand, so botox NOT tagged. Site footer address 1440 NW N River Dr Suite 198, Miami, FL 33125 (inside River Landing, Civic Center/Allapattah riverfront, City of Miami) and phone (786)-767-5757 match the listing. No regular per-treatment prices published (only memberships), so no prices recorded. Rating/address/phone from DataForSEO Business Listings API; no review text used."
+ },
+ {
+  "slug": "skin-house-miami-laser-center",
+  "name": "Skin House Miami Láser Center",
+  "category": "med-spa",
+  "neighborhood": "miami",
+  "neighborhood_name": "Miami",
+  "county": "miami-dade",
+  "state": "fl",
+  "rating_source": "google_places_api",
+  "has_real_clinic_data": true,
+  "uses_scraped_review_text": false,
+  "has_before_after": false,
+  "before_after_consent": false,
+  "last_verified": "2026-12-04",
+  "address": "1450 SW 22nd St Ste 1, Miami, FL 33145",
+  "phone": "+13057817668",
+  "website": "https://www.skinhousemiami.com/",
+  "treatments": [
+   "laser-hair-removal",
+   "chemical-peel",
+   "microneedling"
+  ],
+  "rating": 5.0,
+  "review_count": 91,
+  "rating_checked": "2026-12-04 (DataForSEO Business Listings, Google Maps source; place_id ChIJ9yVIuwK32YgRqjuawagBkV0)",
+  "sources": [
+   "https://www.skinhousemiami.com/",
+   "https://www.skinhousemiami.com/laserhairremoval/index.html",
+   "https://www.skinhousemiami.com/facial-services/index.html"
+  ],
+  "_sourcing": "Treatments confirmed 2026-12-04 on the clinic's own (Spanish-language) site, text-only fetch: /laserhairremoval/ ('Depilación láser Soprano Titanium', diode laser); /facial-services/ ('Chemical Peels', 'Microneedling'). Site address 1450 SW 22nd St, Suite 1, Miami, FL 33145 · Coral Way and phone (305) 781-7668 match the listing. Location: Coral Way (SW 22nd St at ~SW 14th Ave), City of Miami; well east of the Coral Gables line (SW 37th Ave), so filed under miami; the existing Only Med Glam coral-gables filing at 3400 Coral Way is raised separately in needs_human coral-way-geo-only-med-glam. Google primary category is 'Laser hair removal service' (laser/aesthetic studio, not a physician practice). LHR pricing on site is ambiguous ('desde $250' headline vs '$300 Área pequeña Sesión individual · 6 sesiones por área', plus a first-session-free package promo), so NO price recorded. Rating/address/phone from DataForSEO Business Listings API; no review text used."
+ }
+]
