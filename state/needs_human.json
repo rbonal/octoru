@@ -293,6 +293,62 @@
       "summary": "The pricing pilot passed the local build. The checkout renders an inquiry button and consent text but has no submission handler or documented staging receiver.",
       "question": "What is the approved non-production Bonalta inquiry test path for verifying delivery, attribution, and consent for the existing Octoru workflow?",
       "scope": "Pilot release only. Keep the existing lead destination and evaluator build state."
+    },
+    {
+      "id": "queue-ranking-drop-2026-12-04",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "operator-attention",
+      "summary": "Queue page #1 (breast augmentation miami) went from #2 organic on 2026-11-27 to not in the top 45 on 2026-12-04. Every other queue keyword that ranked in the 9-26 band on 11-27 is now below #37 or not in the top 47-68.",
+      "detail": "Live DataForSEO SERP checks (desktop, metro location, 7 pages). Still ranking: lip filler miami #11 (Kendall page), breast augmentation tampa #11, laser hair removal doral fl #37, bbl miami #54 (Coral Gables page), laser hair removal plantation fl #63. The site is up: home and money pages return 200, robots.txt allows Googlebot, canonicals are correct, and site:octoru.com miami returns indexed pages. The 11-27 baseline may have come from a different method or location (for example, a guide URL checked without a city location), so part of the drop could be measurement and not a real loss. Search Console is the source of truth.",
+      "operator_action": "In the Tuesday Search Console task, compare average position and impressions for these queries, Nov 20-27 vs Nov 28-Dec 4. Check Manual actions and Security issues, and look for an indexing drop. If confirmed, run bonalta-priority-zero.",
+      "log": "seo/log_2026-12-04_click-engine.md"
+    },
+    {
+      "id": "outreach-packs-2026-12-04",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "operator-approval-required (external send is hard-gated)",
+      "summary": "Draft outreach in state/outreach/2026-12-04/: 8 new-listing emails to newly verified Miami clinics, 2 data-asset pitch templates (hold until the Botox Price Index page is live), and an unlinked-mention note (none found). Nothing has been sent.",
+      "operator_action": "Approve or edit each email, fill in the recipient (the clinic's published contact), then send. Hold the pitches until /learn/south-florida-botox-price-index-2026/ is live (needs the v3 builder patch)."
+    },
+    {
+      "id": "disavow-2026-12-04",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "operator-action-required",
+      "summary": "Disavow file drafted at state/proposed/octoru-disavow-2026-12-04.txt: all 35 referring main domains, all PBN-ad or SEO-seller spam. The real-link KPI is 0 of 35; spam score is still 62.",
+      "operator_action": "Upload in Search Console > Disavow links tool (domain property octoru.com). This replaces any earlier upload; the first upload has been pending since 2026-09-23."
+    },
+    {
+      "id": "hold-lavish-omni-phone-conflict",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "verify",
+      "summary": "Lavish Laser Med Spa (65 NE 16th St, Miami 33132) is verified for laser hair removal, Botox ($15/unit published), lip filler, microneedling and HydraFacial, but it is HELD. The Google listing phone (+1 754-287-2084) does not match the phone on the clinic's own location page ((305) 850-7691).",
+      "operator_action": "Confirm which number reaches this location. Claude will add it to /fl/miami-dade/miami/ pages on the next run once it's confirmed. The ready-to-add record is at the end of seo/log_2026-12-04_click-engine.md."
+    },
+    {
+      "id": "coral-way-geo-only-med-glam",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "verify",
+      "summary": "Only Med Glam (3400 Coral Way, 33145) is filed under coral-gables. The US Census geocoder places 3400 Coral Way in the City of Miami, and this run filed Prestige Plastic Surgery (3400 Coral Way Ste 700) under miami.",
+      "operator_action": "Decide whether to move Only Med Glam to miami for consistency. Claude will not move an existing listing without your decision."
+    },
+    {
+      "id": "v3-builder-patch-file-missing",
+      "opened_at": "2026-12-04",
+      "opened_by": "click-engine",
+      "blocking": false,
+      "severity": "operator-action-required",
+      "summary": "seo/EXPANSION_PLAN.md v3 says the v3 builder patch is at state/proposed/2026-11-27-click-strategy-v3.patch, but no such file is in the repo on auto/build. Clinic profiles, the badge, v3 titles, guide policy and the Botox Price Index page all depend on it.",
+      "operator_action": "Point Claude to the patch, or ask for it to be regenerated as a proposal next run. Installing it stays with you (builder/template logic is hard-gated)."
     }
   ],
   "_resolved": [

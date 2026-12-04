@@ -30,5 +30,11 @@
     "tokens": 105000,
     "runs": 2,
     "pages_built": 978
+  },
+  "2026-12": {
+    "tokens": 120000,
+    "runs": 1,
+    "pages_built": 578,
+    "token_accounting": "Conservative estimate; exact session token count unavailable."
   }
 }

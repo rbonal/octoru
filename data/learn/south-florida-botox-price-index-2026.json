@@ -1,17 +1,17 @@
 [
   {
     "slug": "south-florida-botox-price-index-2026",
-    "title": "South Florida Botox Price Index 2026: What 11 Verified Clinics Publish per Unit",
+    "title": "South Florida Botox Price Index 2026: What 12 Verified Clinics Publish per Unit",
     "h1": "South Florida Botox Price Index (2026)",
-    "lede": "Of the South Florida clinics Octoru has verified, 11 publish a standard per-unit price for Botox Cosmetic. The median is $13 per unit and the published range runs from $10 to $18. At about 20 units for frown lines, that is roughly $200 to $360 for a common treatment.",
+    "lede": "Of the South Florida clinics Octoru has verified, 12 publish a standard per-unit price for Botox Cosmetic. The median is $13 per unit and the published range runs from $10 to $18. At about 20 units for frown lines, that is roughly $200 to $360 for a common treatment.",
     "sections": [
       [
         "The numbers",
-        "Median published price: $13 per unit. Lowest: $10. Highest: $18. Eleven clinics in Miami-Dade and Broward (Brickell, South Beach, Miami, North Miami, Pinecrest, Coral Gables and Plantation) publish a standard per-unit Botox price on their own websites. Each clinic's lowest standard per-unit price, as published when Octoru checked it: Brickell Cosmetic Center (Brickell) $10; Diamond Med Spa (South Beach) $12; Plantation Med Spa (Plantation) $12; Skin Healthy Miami (Brickell) $12; South Florida Face and Body (South Beach) $13; Zeugma MedSpa (Miami) $13; No Filter Medical Spa (Brickell) $14; Youthful Glow (North Miami) $14; R&R Skin and Aesthetics (Pinecrest) $15; Plump Cosmetics & Injectables (Brickell) $16; Miami Skin & Vein (Coral Gables) $18."
+        "Median published price: $13 per unit. Lowest: $10. Highest: $18. Twelve clinics in Miami-Dade and Broward (Brickell, South Beach, Miami, North Miami, Pinecrest, Coral Gables and Plantation) publish a standard per-unit Botox price on their own websites. Each clinic's lowest standard per-unit price, as published when Octoru checked it: Brickell Cosmetic Center (Brickell) $10; Diamond Med Spa (South Beach) $12; Plantation Med Spa (Plantation) $12; Skin Healthy Miami (Brickell) $12; South Florida Face and Body (South Beach) $13; Spectrum Aesthetics (Miami) $13; Zeugma MedSpa (Miami) $13; No Filter Medical Spa (Brickell) $14; Youthful Glow (North Miami) $14; R&R Skin and Aesthetics (Pinecrest) $15; Plump Cosmetics & Injectables (Brickell) $16; Miami Skin & Vein (Coral Gables) $18."
       ],
       [
         "How the index is built",
-        "Octoru lists only clinics whose treatments are confirmed on their own published menu. For this index we kept each clinic's lowest standard per-unit price for Botox Cosmetic. We excluded Dysport and Xeomin prices, promotional or event pricing, new-patient-only prices, and flat area prices, because they are not comparable per unit. Octoru records the source page and the check date for every figure (checks ran August to November 2026). Prices change; confirm with the clinic before booking."
+        "Octoru lists only clinics whose treatments are confirmed on their own published menu. For this index we kept each clinic's lowest standard per-unit price for Botox Cosmetic. We excluded Dysport and Xeomin prices, promotional or event pricing, new-patient-only prices, and flat area prices, because they are not comparable per unit. Octoru records the source page and the check date for every figure (checks ran August to December 2026). Prices change; confirm with the clinic before booking."
       ],
       [
         "What the range means for you",
@@ -25,7 +25,7 @@
     "faqs": [
       [
         "How much is Botox per unit in South Florida?",
-        "Among the 11 verified clinics that publish a standard per-unit price, the median is $13 per unit, with a range of $10 to $18 (Octoru Botox Price Index, 2026)."
+        "Among the 12 verified clinics that publish a standard per-unit price, the median is $13 per unit, with a range of $10 to $18 (Octoru Botox Price Index, 2026)."
       ],
       [
         "How much do 20 units of Botox cost in Miami?",
@@ -62,7 +62,7 @@
         "/learn/how-much-does-botox-cost-in-florida/"
       ]
     ],
-    "_data_source": "data/prospector + data/prices_published.json (published offers, menu-verified clinics), computed 2026-11-27; one row per clinic: lowest standard per-unit Botox Cosmetic price; excluded Dysport/Xeomin, promo/event, new-patient and flat-area prices.",
+    "_data_source": "data/prospector + data/prices_published.json (published offers, menu-verified clinics), computed 2026-11-27, refreshed 2026-12-04 (+Spectrum Aesthetics); one row per clinic: lowest standard per-unit Botox Cosmetic price; excluded Dysport/Xeomin, promo/event, new-patient and flat-area prices.",
     "_rows": [
       {
         "clinic": "Brickell Cosmetic Center",
@@ -98,6 +98,13 @@
         "usd_per_unit": 13.0,
         "checked": "2026-08-10",
         "source_url": "https://www.southfloridafaceandbody.com/miami-beach/botox/"
+      },
+      {
+        "clinic": "Spectrum Aesthetics",
+        "area": "Miami",
+        "usd_per_unit": 13.0,
+        "checked": "2026-12-04",
+        "source_url": "https://spectrum-aesthetics.com/botox/"
       },
       {
         "clinic": "Zeugma MedSpa",
