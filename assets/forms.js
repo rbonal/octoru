@@ -36,23 +36,23 @@
       if (consent && !consent.checked) return show(status, "Please tick the consent box first.", false);
       if (!form.checkValidity()) return show(status, "Please fill in the required fields.", false);
       if (!endpoint) return show(status, FALLBACK[kind] || "Nothing was sent.", false);
-      var fields = {};
+      // Flat payload so form-to-email services (Formspree and similar) show every field.
+      var payload = {
+        form: kind,
+        route: form.getAttribute("data-route") || "",
+        context: form.getAttribute("data-context") || q.get("clinic") || "",
+        page: location.pathname,
+        _subject: "Octoru " + kind + (form.elements.clinic && form.elements.clinic.value ? ": " + form.elements.clinic.value : "")
+      };
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name) return;
-        fields[el.name] = el.type === "checkbox" ? el.checked : el.value;
+        payload[el.name] = el.type === "checkbox" ? (el.checked ? "yes" : "no") : el.value;
       });
       button.disabled = true;
       fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          form: kind,
-          route: form.getAttribute("data-route") || "",
-          context: form.getAttribute("data-context") || q.get("clinic") || "",
-          page: location.pathname,
-          submitted_at: new Date().toISOString(),
-          fields: fields
-        })
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
       }).then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         show(status, "Sent. You will hear back within one business day.", true);

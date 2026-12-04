@@ -109,6 +109,22 @@
     </div>
   </section>
 
+  <!-- ===== TIERS (data/monetization_policy.json) ===== -->
+  {%- if tiers %}
+  <section style="padding:40px 0;border-bottom:1px solid var(--line)" id="pricing">
+    <div class="label blue" style="margin-bottom:20px">Plans</div>
+    <div class="adv-grid">
+      {%- for t in tiers %}
+      <div class="adv-card">
+        <h3>{{ t.name }}</h3>
+        <p><strong style="font-size:20px">{{ t.price }}</strong>{% if t.billing %}<br><span style="font-size:13px;color:var(--mute)">{{ t.billing }}</span>{% endif %}</p>
+        <ul style="padding-inline-start:1.1rem;margin-top:10px">{% for b in t.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin-top:16px">Flat fees only. Octoru never charges per patient, inquiry or lead, and paid placement never changes the review-based ranking of unpaid listings.</p>
+  </section>
+  {%- endif %}
   <!-- ===== WHAT YOU GET ===== -->
   <section style="padding:40px 0;border-bottom:1px solid var(--line)">
     <div class="label blue" style="margin-bottom:20px">What's included</div>

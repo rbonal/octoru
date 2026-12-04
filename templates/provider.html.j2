@@ -96,7 +96,7 @@
   <section class="clinics">
     <article class="clinic{% if p.featured_tier %} featured{% endif %}">
       <div>
-        {%- if p.featured_tier %}<span class="featured-tag">Featured</span>{% endif %}
+        {%- if p.featured_tier %}<span class="featured-tag">Featured</span>{% elif p.placement_tier %}<span class="featured-tag">Verified profile</span>{% endif %}
         <div class="name">{{ p.name }}</div>
         <div class="meta">{{ p.address }}</div>
         {%- if p.languages %}<div class="meta">Languages: {{ p.languages | join(", ") }}</div>{% endif %}
