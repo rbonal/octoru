@@ -378,7 +378,7 @@
       "id": "growth-engine-2026-12-04-run1",
       "opened_at": "2026-12-04",
       "opened_by": "growth engine (weekly task, manual first run)",
-      "blocking": true,
+      "blocking": false,
       "severity": "operator-action-required",
       "summary": "The weekly growth task cannot open PRs: the git proxy refused pushes to rbonal/octoru because the repository is not in this scheduled task's authorized repository set. Work from this run is in patches handed over outside the repo.",
       "operator_actions": [
@@ -391,6 +391,26 @@
         "Brand test day-0 reading (DataForSEO SERP connection lost twice)",
         "Search Console numbers this run (baseline row from earlier today used)",
         "Formspree submissions"
+      ],
+      "update_2026-12-11": "Repo access now works: run 1's data/docs work merged as PR #76; /about is open as PR #75 and still needs your merge. The 40 batch-1 emails have no Sent/Claimed record yet."
+    },
+    {
+      "id": "growth-engine-2026-12-11-run2",
+      "opened_at": "2026-12-11",
+      "opened_by": "growth engine (weekly task)",
+      "blocking": false,
+      "severity": "operator-action-required",
+      "summary": "Week 1 after profiles went live: at least 245 profiles indexed, 0 of 14 measured brand queries on page one, 0 claims, 0 real referring domains. 80 claim emails are drafted and none is recorded as sent; nothing else in the plan can produce claims or links.",
+      "operator_actions": [
+        "Send the claim emails: state/outreach/2026-12-04/claim-emails.md (40, surgery) and state/outreach/2026-12-11/claim-emails.md (40: 2 Broward surgery, 38 Miami-Dade med spas). Record Sent / Reply / Claimed / Badge live in each file's tracking table or here.",
+        "Merge PR #75 (/about, code, not auto-merged).",
+        "12 of the batch-2 drafts have no clinic website on file (only a booking platform or nothing); find the contact through the Google listing.",
+        "Decide on queue item 9 (code): move claim/advertise link parameters to a URL fragment or nofollow them. Search Console's 1,001 'Excluded by noindex' is mostly these parameter URLs, not content pages."
+      ],
+      "not_verified": [
+        "Brand test queries 3, 10, 11, 15, 18, 19 (DataForSEO errors twice each)",
+        "Exact count of indexed profiles (245 is a floor from profile URLs with impressions)",
+        "Full list of Search Console noindex examples: only the first 10 rows could be read; the rows-per-page control did not respond"
       ]
     }
   ],
