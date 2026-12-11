@@ -6,11 +6,11 @@
     "pages_built": 121
   },
   "last_run": {
-    "at": "2026-12-04",
-    "status": "growth engine run 1: measured (backlinks), 40 claim-email drafts, /about built; nothing pushed (no repo write access)",
-    "tokens": 250000,
+    "at": "2026-12-11",
+    "status": "growth engine run 2: measured (Search Console, Formspree, DataForSEO); 40 claim-email drafts (batch 2); noindex-count trace done; data/docs PR into auto/build",
+    "tokens": 600000,
     "token_accounting": "Conservative estimate; exact session token count unavailable.",
-    "needs_human": "growth-engine-2026-12-04-run1"
+    "needs_human": "growth-engine-2026-12-11-run2"
   },
   "2026-08": {
     "tokens": 0,
@@ -23,8 +23,8 @@
     "pages_built": 978
   },
   "2026-12": {
-    "tokens": 770000,
-    "runs": 3,
+    "tokens": 1370000,
+    "runs": 4,
     "pages_built": 849,
     "token_accounting": "Conservative estimate; exact session token count unavailable."
   }

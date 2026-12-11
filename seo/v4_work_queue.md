@@ -5,14 +5,15 @@ most two items per run. Mark status and date when you finish. Add new items at t
 
 | # | Item | Type | Status |
 |---|---|---|---|
-| 1 | Claim-email drafts, one per provider (own profile URL + badge snippet), Miami-Dade surgery practices first, 40 per run → `state/outreach/YYYY-MM-DD/claim-emails.md` | data/docs | batch 1 done 2026-12-04: 40 drafts (31 Miami-Dade surgery + 9 Broward surgery) in `state/outreach/2026-12-04/claim-emails.md`. Next batch: remaining Broward surgery, then Miami-Dade med spas |
-| 2 | Build `/about` (linked from ~990 pages, 404) | code | built 2026-12-04 on local branch `feat/about-page` (verify_build passes); NOT pushed: this run had no write access to rbonal/octoru. Patch handed to Rolando |
-| 3 | Trace why Search Console reports 918 noindexed URLs when the build marks ~300; list the URL groups | docs | open |
+| 1 | Claim-email drafts, one per provider (own profile URL + badge snippet), Miami-Dade surgery practices first, 40 per run → `state/outreach/YYYY-MM-DD/claim-emails.md` | data/docs | batch 1 done 2026-12-04 (40: 31 Miami-Dade surgery + 9 Broward surgery). Batch 2 done 2026-12-11 (40: last 2 Broward surgery + 38 Miami-Dade med spas by review count) in `state/outreach/2026-12-11/claim-emails.md`. Next batch: remaining 38 Miami-Dade med spas/dermatology, then Broward med spas (60) |
+| 2 | Build `/about` (linked from ~990 pages, 404) | code | PR #75 open (`feat/about-page` → auto/build) since 2026-12-04; waiting on Rolando to merge |
+| 3 | Trace why Search Console reports 918 noindexed URLs when the build marks ~300; list the URL groups | docs | done 2026-12-11, see `seo/log_2026-12-11_growth-engine-run2.md`. Cause: query-string variants of the noindex claim and advertise pages. Fix is item 9 |
 | 4 | Consolidate cost guides per `data/seo/guide_policy.json`: keep cities with ≥3 published local prices, noindex the rest to the metro guide | code | open |
 | 5 | Verified tier: booking button first on Verified profiles; record a quarterly re-check date | code | open |
 | 6 | Price index pages (Botox per unit; surgical price transparency) from published, cited prices only | code + data | open |
 | 7 | Spanish profiles for Miami-Dade and Broward | code | open |
 | 8 | Published-price depth: add verified published prices to existing Miami-Dade/Broward profiles (no new cities, no new treatment pages) | data | recurring |
+| 9 | Stop the claim/advertise query-string crawl: the build links to 270 `/claim.html?clinic=…` and 858 `/advertise…?…` URLs, each a separate noindex URL to Google (and each claim one twice, with and without `.html`). Move the parameters to a URL fragment (`/claim#clinic=…`, read by the existing form script) or add `rel="nofollow"`; one canonical spelling of `/claim` | code | open (added 2026-12-11) |
 
 Frozen until the operator says otherwise: new cities, new treatment × city pages, and any
 work on Tampa, Naples, Sarasota or Winter Park.

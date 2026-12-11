@@ -11,6 +11,7 @@ DataForSEO and say so. "n/a" means not measured, never a guess.
 | Date | Clicks 28d | Impr. 28d | Avg pos | Indexed pages | Profiles indexed | Profiles top-10 for own name (of 20 sampled) | Real ref. domains | Claims | Badge links | Form submissions | Paying clinics | MRR |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-04 (baseline, profiles went live today) | 7 | 56.5K | 51.4 | 493 | 0 | n/a | 0 of 35 | 0 | 0 | 0 real (4 tests) | 0 | $0 |
+| 2026-12-11 | 9 | 62.1K | 52.7 | 821 | ≥245 (see note) | 0 of 14 measured (6 queries errored) | 0 of 38 | 0 | 0 | 0 real (4 tests, all 12-04) | 0 | $0 |
 
 ## Notes
 
@@ -50,3 +51,15 @@ Not measured. The DataForSEO SERP call lost its connection twice in a row on the
 ### Referring domains (2026-12-04, DataForSEO backlinks_referring_domains)
 
 35 referring domains, 0 real: all are spam or link-network domains (spam score 25–75), none is a clinic site, local media or association, none links to a /providers/ URL or the badge. Unchanged from the baseline row.
+
+### 2026-12-11 reading
+
+Sources: Search Console in the browser (performance 11-12 to 12-09, Pages report, Manual actions, Sitemaps), Formspree dashboard, DataForSEO for the brand test and referring domains.
+
+- Search Console: Manual actions "No issues detected". Sitemap read 2026-12-08, Success, 1,059 URLs. Not indexed 1.48K: noindex 1,001, crawled-not-indexed 361, discovered-not-indexed 70, 404 32, canonical/duplicate 12.
+- Profiles indexed: the Pages report has no per-path count. 246 `/providers/` URLs (245 profiles plus the index) had search impressions in the 28-day window, and a URL must be indexed to get impressions, so at least 245 of the 260 indexable profiles are indexed. Profiles as a group: 2 clicks, 2.59K impressions, average position 40.1.
+- Average position got slightly worse (51.4 to 52.7); clicks 7 to 9; indexed pages 493 to 821.
+- Brand test: 0 passes. 14 of 20 queries returned data and octoru.com was in none of their top 10. Queries 3, 10, 11, 15, 18 and 19 errored twice (DataForSEO 40101 or lost connection) and are not counted. cosmedlocal.com was in 5 of the 14 result sets, Yelp in 8; auravenu, medspa.us and tabflows once each.
+- Referring domains: 38 (was 35). The 3 new ones (leonlinks.org, techupdatesblog.com, wioutlet.com) are spam like the rest (spam score 40 to 60). 0 real, none from a clinic site.
+- Claims, badge links, paying clinics: no record in `needs_human.json`; Formspree shows only the 4 test submissions from 12-04.
+- Checkpoint "under 50 profiles indexed three weeks after 12-04": not at risk.
