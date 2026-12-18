@@ -12,6 +12,7 @@ DataForSEO and say so. "n/a" means not measured, never a guess.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-04 (baseline, profiles went live today) | 7 | 56.5K | 51.4 | 493 | 0 | n/a | 0 of 35 | 0 | 0 | 0 real (4 tests) | 0 | $0 |
 | 2026-12-11 | 9 | 62.1K | 52.7 | 821 | ≥245 (see note) | 0 of 14 measured (6 queries errored) | 0 of 38 | 0 | 0 | 0 real (4 tests, all 12-04) | 0 | $0 |
+| 2026-12-18 | 5 | 70.3K | 52.8 | 836 | ≥255 (see note) | 0 of 20 (all 20 measured) | 0 of 39 | 0 recorded | 0 | n/a (Formspree signed out) | 0 recorded | $0 |
 
 ## Notes
 
@@ -63,3 +64,15 @@ Sources: Search Console in the browser (performance 11-12 to 12-09, Pages report
 - Referring domains: 38 (was 35). The 3 new ones (leonlinks.org, techupdatesblog.com, wioutlet.com) are spam like the rest (spam score 40 to 60). 0 real, none from a clinic site.
 - Claims, badge links, paying clinics: no record in `needs_human.json`; Formspree shows only the 4 test submissions from 12-04.
 - Checkpoint "under 50 profiles indexed three weeks after 12-04": not at risk.
+
+### 2026-12-18 reading
+
+Sources: Search Console in the browser (performance 11-19 to 12-16, Pages report, Manual actions, Sitemaps), DataForSEO for the brand test and referring domains. Formspree was signed out in the browser, so form submissions were not measured.
+
+- Search Console: 5 clicks (was 9: worse), 70.3K impressions (was 62.1K), average position 52.8 (was 52.7). Manual actions "No issues detected". Sitemap read 2026-12-15, Success, 1,059 URLs. Indexed 836 (was 821). Not indexed 1.5K: noindex 1,029 (was 1,001), crawled-not-indexed 358, discovered-not-indexed 66, 404 32, canonical/duplicate 12.
+- Profiles indexed: 256 `/providers/` URLs had search impressions in the window (246 last week), so at least 255 of the 260 indexable profiles are indexed. Profiles as a group: 3 clicks, 7.47K impressions, average position 42.2 (last week 2 / 2.59K / 40.1). The three profile clicks went to dermaspalogy, revital-med-spa-naples and takeshape-plastic-surgery.
+- Brand test: 0 of 20, and this is the first week all 20 queries returned data. No octoru.com URL in any top 10. Yelp was in 15 of the 20 result sets, MapQuest in 12, thecliniccompass.com and cosmedlocal.com in 2 each. Query 11 ("Kalos Facial Plastic Surgery Hollywood") returned Beverly Hills and Atlanta practices, not the Hollywood, FL clinic, so that query cannot pass as written; it stays in the sample unchanged so the weeks compare.
+- Referring domains: 39 (was 38). The new one (highschoolbasketballslotonline.com, first seen 12-16, spam score 70) is spam like the rest. 0 real, none from a clinic site, none to a /providers/ URL or the badge.
+- Claims, badge links, paying clinics, MRR: no record by Rolando in `needs_human.json`, and no Sent/Claimed mark in either outreach tracking table. Written as 0 recorded, not as a measurement.
+- Checkpoint "under 50 profiles indexed three weeks after 12-04" (falls on 12-25): not at risk. Indexing is not the blocker; position is. Profiles are indexed and sit around position 42, and none is on page one for its own clinic's name.
+- 2027-01-31 target check: profiles indexed met early (≥255 vs 200); page-one brand target at 0 of 10 with six weeks left: at risk; forms delivering: not verified this week.
