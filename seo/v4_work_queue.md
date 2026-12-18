@@ -13,7 +13,7 @@ most two items per run. Mark status and date when you finish. Add new items at t
 | 6 | Price index pages (Botox per unit; surgical price transparency) from published, cited prices only | code + data | open |
 | 7 | Spanish profiles for Miami-Dade and Broward | code | open |
 | 8 | Published-price depth: add verified published prices to existing Miami-Dade/Broward profiles (no new cities, no new treatment pages) | data | recurring |
-| 9 | Stop the claim/advertise query-string crawl: the build links to 270 `/claim.html?clinic=…` and 858 `/advertise…?…` URLs, each a separate noindex URL to Google (and each claim one twice, with and without `.html`). Move the parameters to a URL fragment (`/claim#clinic=…`, read by the existing form script) or add `rel="nofollow"`; one canonical spelling of `/claim` | code | open (added 2026-12-11) |
+| 9 | Stop the claim/advertise query-string crawl: the build links to 270 `/claim.html?clinic=…` and 858 `/advertise…?…` URLs, each a separate noindex URL to Google (and each claim one twice, with and without `.html`). Move the parameters to a URL fragment (`/claim#clinic=…`, read by the existing form script) or add `rel="nofollow"`; one canonical spelling of `/claim` | code | PR open 2026-12-18 (`feat/claim-link-fragments` → auto/build); waiting on Rolando to merge |
 
 Frozen until the operator says otherwise: new cities, new treatment × city pages, and any
 work on Tampa, Naples, Sarasota or Winter Park.

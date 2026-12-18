@@ -2546,7 +2546,8 @@ def render_providers(profiles):
 
 
 def render_sitemap(summaries, guide_urls=None):
-    urls = ["/", "/claim.html", "/advertise.html", "/privacy"]
+    # /claim and /advertise carry noindex, so they are not advertised in the sitemap.
+    urls = ["/", "/privacy"]
     seen_hubs = set()
     seen_pages = set()
     for s in summaries:
