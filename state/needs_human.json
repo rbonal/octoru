@@ -412,6 +412,41 @@
         "Exact count of indexed profiles (245 is a floor from profile URLs with impressions)",
         "Full list of Search Console noindex examples: only the first 10 rows could be read; the rows-per-page control did not respond"
       ]
+    },
+    {
+      "id": "guide-consolidation-rule-conflict-2026-12-18",
+      "opened_at": "2026-12-18",
+      "opened_by": "growth engine (weekly task)",
+      "blocking": false,
+      "severity": "operator-decision-required",
+      "summary": "Queue item 4 (consolidate cost guides) names two rules that give very different results, and it would noindex most guide pages, so it was not built. Which rule should decide which guides stay indexed?",
+      "detail": {
+        "rule_a_policy_file": "data/seo/guide_policy.json: index a guide if it is on the allow list (19 guides, 3 of them Tampa) or it is a plastic-surgery guide with at least 2 verified providers. builder/build.py does not read this file today.",
+        "rule_b_queue_and_plan": "Queue item 4 and plan section 3.5: keep only cities with at least 3 published local prices. In today's build only 2 listing pages have 3 or more providers with a published price (Brickell Botox, South Beach Botox); only 1 of them is on the allow list.",
+        "today": "429 guide pages are built and 46 are noindex. Either rule would noindex several hundred indexed pages in one deploy. Octoru's best ranking to date was a cost query, so the choice matters.",
+        "count_caveat": "The 3-prices count is per city listing page from this run's build data; a metro-level count could differ."
+      },
+      "operator_action": "Pick rule A, rule B, or a threshold (for example at least 1 published price, or at least 2 providers), and say whether guides for the frozen cities stay as they are. The next run will then build it as a code PR for your merge."
+    },
+    {
+      "id": "growth-engine-2026-12-18-run3",
+      "opened_at": "2026-12-18",
+      "opened_by": "growth engine (weekly task)",
+      "blocking": false,
+      "severity": "operator-action-required",
+      "summary": "Week 2 after profiles went live: at least 255 profiles indexed, 0 of 20 brand queries on page one, 0 claims recorded, 0 real referring domains, clicks down from 9 to 5. 120 claim emails are drafted and none is recorded as sent.",
+      "operator_actions": [
+        "Send the claim emails. Three files, 40 each: state/outreach/2026-12-04/ (surgery), 2026-12-11/ (Broward surgery + Miami-Dade med spas), 2026-12-18/ (rest of Miami-Dade med spas + 2 Broward). Mark Sent / Reply / Claimed / Badge live in each tracking table, or note it here, so the scorecard can count them.",
+        "Merge PR #75 (/about). The footer link on about 990 pages still returns 404 on the live site (checked 2026-12-18).",
+        "Answer guide-consolidation-rule-conflict-2026-12-18 (queue item 4).",
+        "Sign in to formspree.io in Chrome if you want form submissions measured by this task; it was signed out this run.",
+        "12 of the batch-3 drafts have no clinic website on file (booking platform only, or nothing); find the contact through the Google listing."
+      ],
+      "not_verified": [
+        "Form submissions (Formspree signed out)",
+        "Exact count of indexed profiles (255 is a floor from profile URLs with impressions)",
+        "Whether forms deliver end to end (not tested; no form was submitted)"
+      ]
     }
   ],
   "_resolved": [
