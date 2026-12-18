@@ -447,6 +447,19 @@
         "Exact count of indexed profiles (255 is a floor from profile URLs with impressions)",
         "Whether forms deliver end to end (not tested; no form was submitted)"
       ]
+    },
+    {
+      "id": "claim-link-fragments-pr-2026-12-18",
+      "opened_at": "2026-12-18",
+      "opened_by": "growth engine (operator asked for queue item 9 in the session)",
+      "blocking": false,
+      "severity": "operator-action-required",
+      "summary": "Queue item 9 is built as a code PR (feat/claim-link-fragments into auto/build): claim and advertise links now carry the clinic in the URL fragment (/claim#clinic=...) and use one spelling (/claim, /advertise). Merging deploys it.",
+      "operator_action": "Review and merge the PR. Links already drafted in the claim emails (/claim?clinic=...) keep working. The 'Excluded by noindex' count in Search Console should fall over the following weeks as Google stops finding the old link variants; it will not drop at once.",
+      "not_verified": [
+        "A real form submission after the change (no form was submitted)",
+        "How fast Google drops the already-crawled parameter URLs"
+      ]
     }
   ],
   "_resolved": [

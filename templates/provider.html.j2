@@ -199,8 +199,8 @@
   <section class="guidance" id="owner">
     <h2>Do you own or manage {{ p.name }}?</h2>
     <p>This profile is free and was built from public information. You can correct any detail, add prices, hours and a booking link, and get the profile marked as claimed.</p>
-    <p><a class="btn primary" href="/claim.html?clinic={{ p.slug | urlencode }}&amp;name={{ p.name | urlencode }}">Claim this profile (free)</a>
-       {%- if not p.featured_tier %} <a class="btn" href="/advertise.html?clinic={{ p.slug | urlencode }}">See paid options</a>{% endif %}</p>
+    <p><a class="btn primary" href="/claim#clinic={{ p.slug | urlencode }}&amp;name={{ p.name | urlencode }}">Claim this profile (free)</a>
+       {%- if not p.featured_tier %} <a class="btn" href="/advertise#clinic={{ p.slug | urlencode }}">See paid options</a>{% endif %}</p>
     <p class="meta">Show patients you are listed — paste this on your website:</p>
     <pre class="data" style="white-space:pre-wrap;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:6px">&lt;a href="{{ canonical_url }}"&gt;&lt;img src="{{ site_url }}/assets/badge-listed.svg" alt="{{ p.name }} on Octoru" width="180" height="56"&gt;&lt;/a&gt;</pre>
   </section>
@@ -228,7 +228,7 @@
 <footer class="foot">
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Profiles reflect publicly available information; ratings are sourced via permitted APIs and no review text is republished.
-    <a href="/providers/">All providers</a> · <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a>
+    <a href="/providers/">All providers</a> · <a href="/learn/">Treatment guides</a> · <a href="/advertise">Advertise your clinic</a> · <a href="/claim">Claim listing</a> · <a href="/privacy">Privacy</a>
     <div class="label" style="margin-top:10px;">Last updated {{ last_updated }}</div>
   </div>
 </footer>

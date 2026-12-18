@@ -29,6 +29,11 @@ canon=$(grep -c 'rel="canonical"' templates/treatment-page.html.j2 || true)
 metros=$(grep -c 'render_metros(summaries)$\|metro_urls = render_metros(summaries)' builder/build.py || true)
 [ "$metros" -ge "1" ] || note "render_metros() is no longer called from main() — metro /guide/ pages would 404 (cb2a815-class regression)"
 
+# --- claim/advertise links: one spelling, parameters in the fragment (queue item 9) ---
+# A query string here makes one crawlable noindex URL per clinic (Search Console counted 1,000+).
+qs=$(grep -rhoE 'href="/(claim|advertise)(\.html)?\?' generated --include='*.html' | wc -l | tr -d ' ')
+[ "$qs" = "0" ] || note "$qs claim/advertise link(s) carry a query string (use /claim#clinic=... instead)"
+
 # --- shared privacy consent destination (Cloudflare serves privacy.html at /privacy) ---
 if ! python3 - <<'CHECK_PRIVACY'
 from pathlib import Path

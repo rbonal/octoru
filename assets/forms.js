@@ -25,11 +25,18 @@
     var kind = form.getAttribute("data-form") || "form";
     var status = form.querySelector(".form-status");
     var button = form.querySelector(".submit");
+    // Prefill values come from the URL fragment (/claim#clinic=slug&name=Clinic). Site links
+    // use the fragment so search engines do not crawl one URL per clinic; the query string
+    // (/claim?clinic=slug) is still read because links already sent by email use it.
     var q = new URLSearchParams(location.search);
+    new URLSearchParams(location.hash.replace(/^#/, "")).forEach(function (v, k) {
+      if (!q.get(k)) q.set(k, v);
+    });
+    // The visible clinic field shows the clinic's name; its slug travels as `context`.
+    if (q.get("name") && form.elements.clinic && !form.elements.clinic.value) form.elements.clinic.value = q.get("name");
     Array.prototype.forEach.call(form.elements, function (el) {
       if (el.name && q.get(el.name) && !el.value) el.value = q.get(el.name);
     });
-    if (q.get("name") && form.elements.clinic && !form.elements.clinic.value) form.elements.clinic.value = q.get("name");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var consent = form.elements.consent;
