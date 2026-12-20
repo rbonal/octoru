@@ -43,6 +43,17 @@ then
   note "shared form privacy route or consent link is missing"
 fi
 
+# --- /about (footer link on ~990 pages; Cloudflare serves about.html at /about) ---
+if ! python3 - <<'CHECK_ABOUT'
+from pathlib import Path
+root = Path("generated")
+assert "<h1>About Octoru</h1>" in (root / "about.html").read_text()
+assert '<loc>https://octoru.com/about</loc>' in (root / "sitemap.xml").read_text()
+CHECK_ABOUT
+then
+  note "/about page missing or not in sitemap"
+fi
+
 # --- state file sanity (compliance) ---
 state=$(python3 -c "import json;print(json.load(open('state/build_state.json')).get('state','paused'))")
 echo "build_state = $state"
