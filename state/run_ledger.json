@@ -7,10 +7,10 @@
   },
   "last_run": {
     "at": "2026-12-25",
-    "status": "growth engine run 4: measurement only at the operator's request (Search Console, DataForSEO; Formspree signed out); scorecard row and log; no queue work; data/docs PR into auto/build",
-    "tokens": 600000,
+    "status": "growth engine run 5 (scheduled, same day as run 4): no re-measurement, run 4's reading stands; 40 claim-email drafts (batch 4, Broward med spas and dermatology); data/docs PR into auto/build",
+    "tokens": 300000,
     "token_accounting": "Conservative estimate; exact session token count unavailable.",
-    "needs_human": "growth-engine-2026-12-18-run3"
+    "needs_human": "growth-engine-2026-12-25-batch4"
   },
   "2026-08": {
     "tokens": 0,
@@ -23,8 +23,8 @@
     "pages_built": 978
   },
   "2026-12": {
-    "tokens": 2570000,
-    "runs": 6,
+    "tokens": 2870000,
+    "runs": 7,
     "pages_built": 849,
     "token_accounting": "Conservative estimate; exact session token count unavailable."
   }

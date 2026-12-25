@@ -90,3 +90,4 @@ Measurement only, run at the operator's request in the session; no queue work. S
 - Checkpoint "under 50 profiles indexed three weeks after 12-04" (today): passed, at least 255 indexed. Queue work may continue.
 - 2027-01-31 target check: profiles indexed met; page-one brand target 0 of 10 with five weeks left: at risk; forms delivering: not verified.
 - Open with the operator, unchanged since 12-18: PR #75 (/about), PR #79 (claim-link fragments), 120 claim emails not recorded as sent, the guide-consolidation rule question.
+- Scheduled run, same day: the weekly task fired about ten minutes after this reading was taken, so it added no second row and did not repeat the measurement. It did queue item 1 (claim-email batch 4); see `seo/log_2026-12-25b_claim-emails-batch4.md`.
