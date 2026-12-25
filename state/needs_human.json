@@ -450,16 +450,23 @@
       "update_2026-12-25": "Measured again on 12-25: 7 clicks, position 50.5, at least 255 profiles indexed, 0 of 20 brand queries on page one, 0 claims recorded. Nothing on this list has been done yet; PR #79 (claim-link fix, queue item 9) is also open and green, waiting on your merge."
     },
     {
-      "id": "claim-link-fragments-pr-2026-12-18",
-      "opened_at": "2026-12-18",
-      "opened_by": "growth engine (operator asked for queue item 9 in the session)",
+      "id": "growth-engine-2026-12-25-batch4",
+      "opened_at": "2026-12-25",
+      "opened_by": "growth engine (weekly task)",
       "blocking": false,
       "severity": "operator-action-required",
-      "summary": "Queue item 9 is built as a code PR (feat/claim-link-fragments into auto/build): claim and advertise links now carry the clinic in the URL fragment (/claim#clinic=...) and use one spelling (/claim, /advertise). Merging deploys it.",
-      "operator_action": "Review and merge the PR. Links already drafted in the claim emails (/claim?clinic=...) keep working. The 'Excluded by noindex' count in Search Console should fall over the following weeks as Google stops finding the old link variants; it will not drop at once.",
+      "summary": "160 claim emails are now drafted (4 files of 40) and none is recorded as sent. Batch 4 covers 40 Broward med spas and dermatology clinics. Claims are the input to every 2027-02-28 target (25 claimed profiles, 10 badge links, 1 paying clinic), and those cannot move until emails go out.",
+      "operator_actions": [
+        "Send the claim emails, newest file: state/outreach/2026-12-25/claim-emails.md (40 Broward med spas and dermatology). Earlier files: 2026-12-04/, 2026-12-11/, 2026-12-18/. Mark Sent / Reply / Claimed / Badge live in each tracking table, or note it here.",
+        "12 of the batch-4 drafts have no clinic website on file (booking platform, Yelp or Instagram page only, or nothing); find the contact through the Google listing.",
+        "Merge PR #75 (/about; the footer link still returns 404 live, checked 2026-12-25) and PR #79 (claim-link fragments; 'Excluded by noindex' rose to 1,127).",
+        "Answer guide-consolidation-rule-conflict-2026-12-18 (queue item 4).",
+        "Sign in to formspree.io in Chrome if you want form submissions measured."
+      ],
       "not_verified": [
-        "A real form submission after the change (no form was submitted)",
-        "How fast Google drops the already-crawled parameter URLs"
+        "This run did not re-measure: the 12-25 scorecard row was taken minutes earlier by the operator-requested run (PR #80).",
+        "The clinics' own websites were not opened; the 'To' line is the domain of the booking link on file.",
+        "Whether forms deliver end to end (no form was submitted)"
       ]
     }
   ],
