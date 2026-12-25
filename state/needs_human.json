@@ -446,7 +446,8 @@
         "Form submissions (Formspree signed out)",
         "Exact count of indexed profiles (255 is a floor from profile URLs with impressions)",
         "Whether forms deliver end to end (not tested; no form was submitted)"
-      ]
+      ],
+      "update_2026-12-25": "Measured again on 12-25: 7 clicks, position 50.5, at least 255 profiles indexed, 0 of 20 brand queries on page one, 0 claims recorded. Nothing on this list has been done yet; PR #79 (claim-link fix, queue item 9) is also open and green, waiting on your merge."
     }
   ],
   "_resolved": [
