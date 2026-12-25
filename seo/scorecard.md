@@ -13,6 +13,7 @@ DataForSEO and say so. "n/a" means not measured, never a guess.
 | 2026-12-04 (baseline, profiles went live today) | 7 | 56.5K | 51.4 | 493 | 0 | n/a | 0 of 35 | 0 | 0 | 0 real (4 tests) | 0 | $0 |
 | 2026-12-11 | 9 | 62.1K | 52.7 | 821 | ≥245 (see note) | 0 of 14 measured (6 queries errored) | 0 of 38 | 0 | 0 | 0 real (4 tests, all 12-04) | 0 | $0 |
 | 2026-12-18 | 5 | 70.3K | 52.8 | 836 | ≥255 (see note) | 0 of 20 (all 20 measured) | 0 of 39 | 0 recorded | 0 | n/a (Formspree signed out) | 0 recorded | $0 |
+| 2026-12-25 | 7 | 68.5K | 50.5 | 872 | ≥255 (see note) | 0 of 20 (all 20 measured) | 0 of 5 (see note) | 0 recorded | 0 | n/a (Formspree signed out) | 0 recorded | $0 |
 
 ## Notes
 
@@ -76,3 +77,16 @@ Sources: Search Console in the browser (performance 11-19 to 12-16, Pages report
 - Claims, badge links, paying clinics, MRR: no record by Rolando in `needs_human.json`, and no Sent/Claimed mark in either outreach tracking table. Written as 0 recorded, not as a measurement.
 - Checkpoint "under 50 profiles indexed three weeks after 12-04" (falls on 12-25): not at risk. Indexing is not the blocker; position is. Profiles are indexed and sit around position 42, and none is on page one for its own clinic's name.
 - 2027-01-31 target check: profiles indexed met early (≥255 vs 200); page-one brand target at 0 of 10 with six weeks left: at risk; forms delivering: not verified this week.
+
+### 2026-12-25 reading
+
+Measurement only, run at the operator's request in the session; no queue work. Sources: Search Console in the browser (performance 11-26 to 12-23, Pages report, Manual actions, Sitemaps), DataForSEO for the brand test and referring domains. Formspree was signed out again, so form submissions were not measured.
+
+- Search Console: 7 clicks (was 5), 68.5K impressions (was 70.3K: slightly worse), average position 50.5 (was 52.8: better). Manual actions "No issues detected". Sitemap read 2026-12-20, Success, 1,059 URLs. Indexed 872 (was 836). Not indexed 1.48K: noindex 1,127 (was 1,029: still growing, the fix in PR #79 is not merged), crawled-not-indexed 258 (was 358), discovered-not-indexed 46 (was 66), 404 32, canonical/duplicate 12.
+- Profiles indexed: 256 `/providers/` URLs had impressions (255 profiles plus the index), unchanged, so at least 255 of 260. Profiles as a group: 4 clicks, 7.95K impressions, average position 40.9 (last week 3 / 7.47K / 42.2). One profile now averages a page-one position across its queries: enrique-hanabergh-md, 9.3 on 6 impressions, 1 click. It is not in the 20-clinic sample.
+- Brand test: 0 of 20, all 20 measured, no errors. Yelp in 11 result sets, MapQuest in 11, cosmedlocal.com 1, medspa.us 1. medspacompass.com appeared in 2 (queries 6 and 20) with a profile page for the sampled clinic. Query 11 again returned out-of-state practices.
+- Referring domains: DataForSEO now reports 5 (was 39). 34 spam domains dropped out of its index and 1 new spam domain appeared (seosmalltool.info, first seen 12-21, spam score 45). 0 real, none from a clinic site, none to a /providers/ URL or the badge. The drop is DataForSEO no longer counting those links; whether Google still counts them is not known, and the disavow draft is still not recorded as uploaded.
+- Claims, badge links, paying clinics, MRR: no record by Rolando in `needs_human.json` or the outreach tracking tables. 0 recorded.
+- Checkpoint "under 50 profiles indexed three weeks after 12-04" (today): passed, at least 255 indexed. Queue work may continue.
+- 2027-01-31 target check: profiles indexed met; page-one brand target 0 of 10 with five weeks left: at risk; forms delivering: not verified.
+- Open with the operator, unchanged since 12-18: PR #75 (/about), PR #79 (claim-link fragments), 120 claim emails not recorded as sent, the guide-consolidation rule question.
