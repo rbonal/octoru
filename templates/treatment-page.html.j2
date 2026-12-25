@@ -267,9 +267,9 @@
         </div>
         {%- endif %}
         <div class="claim-line">
-          <a href="/claim.html?clinic={{ c.slug | urlencode }}&amp;name={{ c.name | urlencode }}">Own this clinic? Claim or correct this listing</a>
+          <a href="/claim#clinic={{ c.slug | urlencode }}&amp;name={{ c.name | urlencode }}">Own this clinic? Claim or correct this listing</a>
           {%- if not (c.featured_tier and c.featured_tier > 0) %}
-          · <a href="/advertise.html?clinic={{ c.slug | urlencode }}&amp;city={{ neighborhood.slug | urlencode }}" class="featured-cta">Get featured →</a>
+          · <a href="/advertise#clinic={{ c.slug | urlencode }}&amp;city={{ neighborhood.slug | urlencode }}" class="featured-cta">Get featured →</a>
           {%- endif %}
         </div>
       </div>
@@ -384,7 +384,7 @@
 <footer class="foot">
   <div class="wrap">
     Octoru is an independent med spa &amp; aesthetics directory. Listings reflect publicly available information; ratings are sourced via permitted APIs.
-    <a href="/learn/">Treatment guides</a> · <a href="/advertise.html">Advertise your clinic</a> · <a href="/claim.html">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
+    <a href="/learn/">Treatment guides</a> · <a href="/advertise">Advertise your clinic</a> · <a href="/claim">Claim listing</a> · <a href="/privacy">Privacy</a> · <a href="/about">About</a>
     <div class="label" style="margin-top:10px;">Last updated {{ last_updated }}</div>
   </div>
 </footer>
